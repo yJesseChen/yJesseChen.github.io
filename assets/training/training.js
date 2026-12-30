@@ -336,14 +336,14 @@ window.RecordsTraining = (() => {
         dialog.classList.add('tr-reader');
         dialog.querySelector('p').remove();
         dialog.insertAdjacentHTML('beforeend',
-          '<div class="tr-book"><nav aria-label="Reading sections"><div class="tr-kicker">CONTENTS</div>'+
+          '<div class="tr-book" lang="zh-Hans"><nav aria-label="Reading sections"><div class="tr-kicker" lang="en">CONTENTS</div>'+
           sections.map((s,i)=>'<button><span>'+number(i)+'</span>'+esc(s.title)+'</button>').join('')+
           '</nav><select aria-label="Jump to section">'+sections.map((s,i)=>
             '<option>'+number(i)+' · '+esc(s.title)+'</option>').join('')+'</select>'+
           '<article class="tr-lesson" tabindex="0" aria-labelledby="trLessonTitle">'+
-          '<h2 id="trLessonTitle">'+esc(units[w-1][3])+'</h2><p class="tr-lead">'+lead+'</p>'+
+          '<h2 id="trLessonTitle">'+esc(chapter.title)+'</h2><p class="tr-lead">'+lead+'</p>'+
           sections.map((s,i)=>'<section><h4><span>'+number(i)+'</span>'+esc(s.title)+'</h4>'+s.html+'</section>').join('')+
-          '<footer><h5>Further reading</h5>'+readings.map(([title,url])=>
+          '<footer lang="en"><h5>Further reading</h5>'+readings.map(([title,url])=>
             '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(title)+' ↗</a>').join('')+
           '<button class="tr-action tr-primary" data-mark="'+id+'">'+(done(item(id))?'Done':'Mark as read')+'</button></footer>'+
           '</article></div>');
