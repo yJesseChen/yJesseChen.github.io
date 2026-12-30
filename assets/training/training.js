@@ -174,6 +174,80 @@ window.RecordsTraining = (() => {
       '<span class="tr-total">'+description+'</span><span class="tr-chevron">⌄</span></summary>'+
       group.map(row).join('')+'</details>';
   }
+  // Build the outline from the same task IDs and results as the schedule.
+  // Updating just the counters keeps open groups and keyboard focus in place.
+  let selected='all';
+  function buildOutline(nav) {
+    nav.innerHTML='<div class="sidebar-label">Training</div>'+
+      '<button class="cat-item" data-jump="all"><span class="cat-dot"></span>All training<span class="cat-count">'+tasks.length+'</span></button>'+
+      '<div class="sidebar-divider"></div><div class="sidebar-label">Spring 2027</div>'+
+      '<h2>Probability &amp; Dynamics</h2>'+
+      units.map(([name],w)=>{
+        const id=label(w), group=tasks.filter(t=>t.w===w);
+        const toggle=w?'<button class="tr-disclosure" data-fold="'+w+'" aria-controls="trGroup'+w+'" aria-expanded="false" aria-label="Tasks for '+id+'"></button>':'';
+        const children=w?'<div class="tr-children" id="trGroup'+w+'" hidden>'+group.map(t=>
+          '<button data-jump="'+t.id+'"><span>'+t.type+'</span>'+(t.type==='A'?'Derivation':t.label)+'<span class="tr-mark"></span></button>'
+        ).join('')+'</div>':'';
+        return '<div class="tr-branch"><button data-jump="'+id+'"><span class="tr-index">'+id+'</span><span>'+name+'</span><span class="tr-count"></span></button>'+toggle+'</div>'+children;
+      }).join('');
+    nav.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      const {fold,jump}=button.dataset;
+      if(fold) expandGroup(fold,button.getAttribute('aria-expanded')!=='true');
+      if(jump) jumpTo(jump);
+    });
+    if(weekNow())expandGroup(weekNow(),true);
+  }
+  function expandGroup(w,open) {
+    el('trOutline').querySelector('[data-fold="'+w+'"]').setAttribute('aria-expanded',String(open));
+    el('trGroup'+w).hidden=!open;
+  }
+  function updateOutline() {
+    const nav=el('trOutline');
+    if(!nav.children.length)buildOutline(nav);
+    for(const b of nav.querySelectorAll('[data-jump]')) {
+      const id=b.dataset.jump;
+      if(selected===id)b.setAttribute('aria-current','location');
+      else b.removeAttribute('aria-current');
+      if(id==='all')continue;
+      const w=+id[1], t=item(id);
+      if(b.querySelector('.tr-count')){
+        const group=tasks.filter(entry=>entry.w===w), n=group.filter(done).length;
+        b.querySelector('.tr-count').textContent=n+'/'+group.length;
+        b.classList.toggle('tr-complete',n===group.length);
+        b.parentElement.classList.toggle('tr-current',selected===id||selected.startsWith(id+'-'));
+      }
+      if(t){
+        const desc=id+' · '+t.title+' · '+badge(t);
+        b.title=desc;b.setAttribute('aria-label',desc);
+        const mark=b.querySelector('.tr-mark');
+        if(mark){
+          mark.dataset.state=data[id]?.s||'new';
+          mark.textContent=done(t)?'✓':mark.dataset.state==='retry'?'!':'';
+        }
+      }
+    }
+    root.querySelectorAll('.tr-row.tr-selected').forEach(row=>row.classList.remove('tr-selected'));
+    el('row-'+selected)?.classList.add('tr-selected');
+  }
+  function jumpTo(id) {
+    selected=id;
+    closeSidebarOnMobile();
+    if(id==='all'){
+      root.scrollTop=0;
+      updateOutline();
+      return;
+    }
+    const w=+id[1], section=root.querySelector('[data-week="'+w+'"]');
+    section.open=true;
+    if(w)expandGroup(w,true);
+    updateOutline();
+    const row=el('row-'+id);
+    const target=row||section.querySelector('summary');
+    target.scrollIntoView({block:row?'center':'start',inline:'nearest'});
+    if(window.innerWidth<=768)(row?.querySelector('.tr-action')||target).focus({preventScroll:true});
+  }
   function redraw() {
     if(!root || !root.classList.contains('active')) return;
     const list=el('trWeeks'), expanded=new Set(list?[...list.querySelectorAll('details[open]')].map(d=>+d.dataset.week):[weekNow(),weekNow()||1]);
@@ -192,6 +266,7 @@ window.RecordsTraining = (() => {
       '<div class="tr-line"><h3>Course schedule</h3><button data-expand>'+(expanded.size===9?'Collapse all':'Expand all')+'</button></div>'+
       '<div id="trWeeks">'+units.map((_,w)=>weekBlock(w,expanded.has(w))).join('')+'</div>'+
       '<p class="tr-foot">3 hours per week · Eastern time. Tap a status for details. Send your work in the training chat and follow the link in your feedback to import the result. Numerical self-checks are ungraded.</p>';
+    updateOutline();
     root.scrollTop=oldScroll;
   }
   function modal(title,html) {
@@ -263,8 +338,7 @@ window.RecordsTraining = (() => {
       data=merge(data,local());
       for(const {id,s,time} of rows)data[id]={s,time,at:Date.now()};
       cache();dialog.close();redraw();sync();
-      const row=el('row-'+rows[rows.length-1].id);
-      row.closest('details').open=true;row.scrollIntoView({block:'nearest'});
+      jumpTo(rows[rows.length-1].id);
     };
   }
 
@@ -339,7 +413,7 @@ window.RecordsTraining = (() => {
     sb.auth.onAuthStateChange((event,session)=>{
       if(event==='SIGNED_OUT'||(session?.user?.id&&session.user.id!==owner)) {
         if(frame)frame.remove();
-        root.replaceChildren();location.reload();
+        root.replaceChildren();el('trOutline').replaceChildren();location.reload();
       }
     });
   }

@@ -765,8 +765,8 @@
   .share-link-row.is-active .share-status-dot { background: #1e8f58; }
   .share-link-row.is-disabled .share-status-dot { background: #c93f3f; }
 </style>
-<link rel="stylesheet" href="/assets/training/training.css?v=en1">
-<script src="/assets/training/training.js?v=en1"></script>
+<link rel="stylesheet" href="/assets/training/training.css?v=en2">
+<script src="/assets/training/training.js?v=en2"></script>
 </head>
 <body>
 
@@ -792,7 +792,7 @@
 <div id="appShell">
 
 <header>
-  <button id="hamburgerBtn" onclick="toggleSidebar()">☰</button>
+  <button id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
   <h1>Research <span>Records</span></h1>
   <div class="header-actions">
     <span class="user-badge" id="userBadge"></span>
@@ -925,6 +925,11 @@
     <div class="sidebar-divider"></div>
     <div class="sidebar-label">By Category</div>
     <div id="projectCatList"></div>
+  </aside>
+
+  <aside class="sidebar owner-only" id="sidebarTraining" aria-label="Training plans" style="display:none">
+    <button class="tr-drawer-close" aria-label="Close training list" onclick="closeSidebarOnMobile()">×</button>
+    <nav id="trOutline" aria-label="Training list"></nav>
   </aside>
 
   <main>
@@ -4621,11 +4626,12 @@ async function deleteCat(id, e) {
 // ── Mobile sidebar ────────────────────────────────────────────────────────────
 function toggleSidebar() {
   const sec = state.activeSection;
-  const sidebarId = sec==='papers'?'sidebarPapers':sec==='scientists'?'sidebarScientists':sec==='rq'?'sidebarRQ':sec==='notes'?'sidebarNotes':sec==='proposals'?'sidebarProposals':sec==='projects'?'sidebarProjects':'sidebarJobs';
+  const sidebarId = sec==='papers'?'sidebarPapers':sec==='scientists'?'sidebarScientists':sec==='rq'?'sidebarRQ':sec==='notes'?'sidebarNotes':sec==='proposals'?'sidebarProposals':sec==='projects'?'sidebarProjects':sec==='training'?'sidebarTraining':'sidebarJobs';
   const sidebar = document.getElementById(sidebarId);
   const overlay = document.getElementById('sidebarOverlay');
   if (!sidebar) return;
   const isOpen = sidebar.classList.contains('open');
+  document.getElementById('hamburgerBtn').setAttribute('aria-expanded',String(!isOpen));
   document.querySelectorAll('.sidebar').forEach(s => s.classList.remove('open'));
   if (!isOpen) {
     sidebar.style.display = '';
@@ -4637,9 +4643,20 @@ function toggleSidebar() {
 }
 function closeSidebarOnMobile() {
   if (window.innerWidth > 768) return;
+  resetSidebarDrawer();
+}
+function resetSidebarDrawer() {
+  document.getElementById('hamburgerBtn').setAttribute('aria-expanded','false');
   document.querySelectorAll('.sidebar').forEach(s => s.classList.remove('open'));
   document.getElementById('sidebarOverlay').style.display = 'none';
 }
+window.matchMedia('(max-width: 768px)').addEventListener('change',resetSidebarDrawer);
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape' && document.getElementById('sidebarTraining').classList.contains('open')) {
+    closeSidebarOnMobile();
+    document.getElementById('hamburgerBtn').focus();
+  }
+});
 
 // ── Section switching ─────────────────────────────────────────────────────────
 function switchSection(sec) {
@@ -4683,6 +4700,7 @@ function switchSection(sec) {
   document.getElementById('sidebarProposals').style.display  = sec==='proposals'  ? '' : 'none';
   document.getElementById('sidebarJobs').style.display       = sec==='jobs'       ? '' : 'none';
   document.getElementById('sidebarProjects').style.display   = sec==='projects'   ? '' : 'none';
+  document.getElementById('sidebarTraining').style.display   = sec==='training'   ? '' : 'none';
   if (sec==='scientists') { renderScientists(); renderSciSidebar(); }
   if (sec==='rq')         { renderRQ(); renderRQSidebar(); }
   if (sec==='notes')      { renderNotes(); renderNotesSidebar(); }
@@ -4696,11 +4714,8 @@ function switchSection(sec) {
   if (training?.ready(currentUserId)) training.navigate(sec === 'training');
   const currentTab = document.querySelector('.global-tab.active');
   if (currentTab) currentTab.scrollIntoView({block:'nearest',inline:'nearest'});
-  // On mobile, hide sidebars via display:none only on desktop; on mobile they're overlay
-  if (window.innerWidth <= 768) {
-    document.querySelectorAll('.sidebar').forEach(s => { s.style.display = ''; s.classList.remove('open'); });
-    document.getElementById('sidebarOverlay').style.display = 'none';
-  }
+  // Keep only the current section's sidebar available across tablet rotations.
+  closeSidebarOnMobile();
 }
 function updateTabCounts() {
   document.getElementById('tabCountPapers').textContent     = state.papers.length;

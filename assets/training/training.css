@@ -16,9 +16,45 @@ main {min-width:0}
   .header-actions .btn {font-size:.8rem;padding:10px 12px}
 }
 @media (min-width:769px) and (max-width:1024px){
-  body:not(.share-mode):not(.training-active) .global-nav {display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-around}
+  body:not(.share-mode) .global-nav {display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-around}
 }
-.training-active #hamburgerBtn,.training-active .sidebar {display:none!important}
+#sidebarTraining {overscroll-behavior:contain}
+#trOutline {padding-bottom:22px}
+#trOutline h2 {font:600 15px/1.35 Georgia,serif;color:#233755;padding:3px 14px 13px}
+#sidebarTraining .tr-drawer-close {display:none}
+#trOutline button {display:flex;align-items:center;gap:8px;font:13px/1.35 var(--font-base);color:#475b76;background:transparent;border:0;cursor:pointer;text-align:left;min-height:44px;padding:7px 0 7px 16px}
+#trOutline button:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+#trOutline .cat-item {width:100%;padding-right:16px;border-left:3px solid transparent;transition:none}
+#trOutline .cat-dot {background:var(--accent)}
+#trOutline .cat-count {font-size:11px}
+#trOutline .tr-branch {display:flex;align-items:stretch;border-left:3px solid transparent}
+#trOutline .tr-branch [data-jump] {flex:1;min-width:0;padding-left:12px}
+#trOutline .tr-branch [data-jump="D0"] {padding-right:34px}
+#trOutline .tr-index {color:#557393;font:500 12px/1.3 var(--font-mono);flex:0 0 21px}
+#trOutline .tr-count {margin-left:auto;color:#637792;font-size:11px;font-variant-numeric:tabular-nums}
+#trOutline .tr-complete .tr-count {color:#087454;font-weight:bold}
+#trOutline .tr-disclosure {justify-content:center;flex:0 0 34px;padding:0;color:#5f7390}
+#trOutline .tr-disclosure::after {content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
+#trOutline .tr-disclosure[aria-expanded=true]::after {transform:rotate(45deg) translateY(-2px)}
+#trOutline .tr-children {margin:0 10px 6px 26px;border-left:1px solid var(--border)}
+#trOutline .tr-children button {width:100%;padding:7px 13px;font-size:12px;min-height:36px}
+#trOutline .tr-children button>span:first-child {width:16px;color:#587394;font:11px/1 var(--font-mono)}
+#trOutline .tr-mark {margin-left:auto;font-weight:bold;color:#087454}
+#trOutline .tr-mark:empty {width:7px;height:7px;border:1px solid #a6b3c7;border-radius:50%}
+#trOutline .tr-mark[data-state=sent],#trOutline .tr-mark[data-state=draft] {background:#5186cd;border-color:#5186cd}
+#trOutline .tr-mark[data-state=retry] {color:#aa4222}
+#trOutline button:hover {background:var(--surface2)}
+#trOutline .tr-current,#trOutline .cat-item[aria-current] {border-left-color:var(--accent);background:#eef5ff}
+#trOutline .tr-current button,#trOutline button[aria-current] {color:#205ba6;font-weight:600}
+#trOutline .tr-children button[aria-current] {background:#eef5ff}
+@media(max-width:768px){
+  #sidebarTraining {transition:none}
+  #sidebarTraining:not(.open) {visibility:hidden}
+  #sidebarTraining .tr-drawer-close {position:absolute;top:4px;right:6px;display:block;width:44px;height:40px;background:none;border:none;color:#475b76;font-size:20px;cursor:pointer}
+  #trOutline .tr-disclosure {flex-basis:44px}
+  #trOutline .tr-children button {min-height:44px;font-size:14px}
+  #trOutline .tr-branch [data-jump="D0"] {padding-right:44px}
+}
 #trExam {position:fixed;inset:0;width:100%;height:100%;border:0;background:white;z-index:9999}
 #sectionTraining {overflow-y:auto;overscroll-behavior:contain;line-height:1.5;color:#1c2e49;--blue:#245fab;--faded:#576983}
 .tr-wrap {width:min(100%,1080px);padding:30px 36px 44px;margin:0 auto}
@@ -42,7 +78,8 @@ main {min-width:0}
 .tr-steps i.half {background:linear-gradient(90deg,#7ce0c5 50%,#506c90 50%)}
 .tr-line {margin:18px 2px 10px}
 .tr-line h3 {font-size:18px;font-weight:600}
-.tr-week {border:1px solid var(--border);background:white;border-radius:12px;margin-bottom:12px}
+.tr-week {border:1px solid var(--border);background:white;border-radius:12px;margin-bottom:12px;scroll-margin-top:14px}
+.tr-row.tr-selected {background:#f0f6ff;box-shadow:0 0 0 6px #f0f6ff;border-radius:5px}
 .tr-week summary {list-style:none;cursor:pointer;padding:16px 22px}
 .tr-week summary::-webkit-details-marker {display:none}
 .tr-week summary b {font-family:Georgia,serif;font-size:18px;line-height:1.25}
@@ -72,7 +109,7 @@ main {min-width:0}
 #trDialog h4 {font-size:16px;color:var(--blue);margin:20px 0 4px}
 #trDialog :disabled {opacity:.5;cursor:default}
 #trCode {display:block;font-size:16px;width:100%;padding:12px;border-radius:8px;border:1px solid var(--border)}
-@media(max-width:900px){
+@media(max-width:1130px){
   .tr-wrap {padding:20px}
   .tr-hero {padding:20px;gap:16px}
   .tr-meter {padding-left:18px}
@@ -81,9 +118,11 @@ main {min-width:0}
 @media(max-width:700px){
   .training-active .header-actions button[onclick="openCatModal()"],
   .training-active .header-actions button[onclick="openShareModal()"] {display:none}
+}
+@media(max-width:700px),(min-width:769px) and (max-width:940px){
   .tr-wrap {padding:16px 12px 30px}
   .tr-week summary>div,.tr-hero>div {min-width:0;overflow-wrap:anywhere}
-  .tr-week .tr-total {white-space:normal;text-align:right;max-width:90px}
+  .tr-week .tr-total {text-align:right;flex:none}
   .tr-date {white-space:normal}
   #trDialog .tr-action {margin-top:6px;max-width:100%;white-space:normal}
   #sectionTraining .tr-badge {padding-inline:9px}
@@ -100,4 +139,7 @@ main {min-width:0}
   .tr-topic {grid-row:1;grid-column:1/-1}
   .tr-num {width:35px;height:38px}
   #sectionTraining .tr-action {padding:8px 10px;min-width:84px}
+}
+@media(max-width:410px){
+  .tr-week .tr-total {white-space:normal;max-width:66px}
 }
