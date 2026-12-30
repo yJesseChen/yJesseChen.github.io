@@ -19,41 +19,30 @@ main {min-width:0}
   body:not(.share-mode) .global-nav {display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-around}
 }
 #sidebarTraining {overscroll-behavior:contain}
-#trOutline {padding-bottom:22px}
-#trOutline h2 {font:600 15px/1.35 Georgia,serif;color:#233755;padding:3px 14px 13px}
+#trCourses {padding-bottom:18px}
+#trCourses .sidebar-label {padding-bottom:10px}
+#trCourses a {min-height:48px;padding:10px 14px 10px 18px;gap:10px;text-decoration:none;font-size:13px;line-height:1.4;color:#475b76;transition:none}
+#trCourses .cat-dot {background:#7196bf}
+#trCourses a[aria-current] {border-left-color:var(--accent);background:#eef5ff;color:#205ba6;font-weight:600}
+#trCourses a[aria-current] .cat-dot {background:var(--accent)}
+#trCourses a:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
 #sidebarTraining .tr-drawer-close {display:none}
-#trOutline button {display:flex;align-items:center;gap:8px;font:13px/1.35 var(--font-base);color:#475b76;background:transparent;border:0;cursor:pointer;text-align:left;min-height:44px;padding:7px 0 7px 16px}
-#trOutline button:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
-#trOutline .cat-item {width:100%;padding-right:16px;border-left:3px solid transparent;transition:none}
-#trOutline .cat-dot {background:var(--accent)}
-#trOutline .cat-count {font-size:11px}
-#trOutline .tr-branch {display:flex;align-items:stretch;border-left:3px solid transparent}
-#trOutline .tr-branch [data-jump] {flex:1;min-width:0;padding-left:12px}
-#trOutline .tr-branch [data-jump="D0"] {padding-right:34px}
-#trOutline .tr-index {color:#557393;font:500 12px/1.3 var(--font-mono);flex:0 0 21px}
-#trOutline .tr-count {margin-left:auto;color:#637792;font-size:11px;font-variant-numeric:tabular-nums}
-#trOutline .tr-complete .tr-count {color:#087454;font-weight:bold}
-#trOutline .tr-disclosure {justify-content:center;flex:0 0 34px;padding:0;color:#5f7390}
-#trOutline .tr-disclosure::after {content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
-#trOutline .tr-disclosure[aria-expanded=true]::after {transform:rotate(45deg) translateY(-2px)}
-#trOutline .tr-children {margin:0 10px 6px 26px;border-left:1px solid var(--border)}
-#trOutline .tr-children button {width:100%;padding:7px 13px;font-size:12px;min-height:36px}
-#trOutline .tr-children button>span:first-child {width:16px;color:#587394;font:11px/1 var(--font-mono)}
-#trOutline .tr-mark {margin-left:auto;font-weight:bold;color:#087454}
-#trOutline .tr-mark:empty {width:7px;height:7px;border:1px solid #a6b3c7;border-radius:50%}
-#trOutline .tr-mark[data-state=sent],#trOutline .tr-mark[data-state=draft] {background:#5186cd;border-color:#5186cd}
-#trOutline .tr-mark[data-state=retry] {color:#aa4222}
-#trOutline button:hover {background:var(--surface2)}
-#trOutline .tr-current,#trOutline .cat-item[aria-current] {border-left-color:var(--accent);background:#eef5ff}
-#trOutline .tr-current button,#trOutline button[aria-current] {color:#205ba6;font-weight:600}
-#trOutline .tr-children button[aria-current] {background:#eef5ff}
+.tr-back {display:inline-flex;align-items:center;padding:7px 0;color:var(--blue);font-size:14px;text-decoration:none}
+.tr-back:hover {text-decoration:underline}
+.tr-catalog {display:grid;gap:16px}
+.tr-course {display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 30px;border:1px solid var(--border);border-radius:14px;background:#fff;text-decoration:none;color:inherit}
+.tr-course h3 {font:600 22px/1.3 Georgia,serif}
+.tr-course p {max-width:60ch;margin-top:8px;color:var(--faded);font-size:15px;line-height:1.6}
+.tr-course>span {display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;padding:11px 18px;border-radius:8px;white-space:nowrap;font-size:14px;min-height:44px}
+.tr-course:hover {border-color:#8eafd8;box-shadow:0 4px 14px #2349790d}
+.tr-course:hover>span {background:#194c90}
 @media(max-width:768px){
   #sidebarTraining {transition:none}
   #sidebarTraining:not(.open) {visibility:hidden}
   #sidebarTraining .tr-drawer-close {position:absolute;top:4px;right:6px;display:block;width:44px;height:40px;background:none;border:none;color:#475b76;font-size:20px;cursor:pointer}
-  #trOutline .tr-disclosure {flex-basis:44px}
-  #trOutline .tr-children button {min-height:44px;font-size:14px}
-  #trOutline .tr-branch [data-jump="D0"] {padding-right:44px}
+}
+@media(max-width:620px),(min-width:769px) and (max-width:940px){
+  .tr-course {flex-direction:column;align-items:start;gap:16px;padding:20px}
 }
 #trExam {position:fixed;inset:0;width:100%;height:100%;border:0;background:white;z-index:9999}
 #sectionTraining {overflow-y:auto;overscroll-behavior:contain;line-height:1.5;color:#1c2e49;--blue:#245fab;--faded:#576983}

@@ -13,7 +13,7 @@ button,select,input,textarea,.btn{font:inherit;border:1px solid var(--line);bord
 header>div,main{width:min(94%,930px)}main{display:block;padding-top:16px}header a{color:var(--green);font-size:16px;text-decoration:none;font-weight:600;padding:10px 0}header>div{padding:7px 0}#syncLabel{font-size:13px}#sent{margin-top:9px}#syncLabel,#sent{min-height:44px}#parts{color:var(--green);font-size:14px}#trIntro{margin:40px auto;width:min(550px,94%)}
 @media(max-width:540px){header strong{display:none}.box{padding:14px}#timerbutton{padding:7px}header>div{gap:4px}#modes button{font-size:14px;padding-inline:8px}#question,.box{overflow-wrap:anywhere}#exportArea .btn,#exportArea button{margin-top:8px}#syncLabel{max-width:60%;white-space:normal;text-align:right}}
 </style></head><body>
-<header><div><a href="/records#training" target="_top">‹ Training</a><strong>Practice workbook</strong><button class="link" id="syncLabel">Sync progress</button></div></header>
+<header><div><a id="courseLink" href="/records#training" target="_top">‹ Course</a><strong>Practice workbook</strong><button class="link" id="syncLabel">Sync progress</button></div></header>
 <div id="trIntro" class="box"><p>Open this test from the Training tab in Records.</p></div><main id="testPage" hidden>
 <section><div class="box">
 <div class="spread"><div id="parts" class="switch"></div><div class="row"><span class="mono" id="clock"></span><button id="timerbutton">Start timer</button></div></div>
@@ -60,7 +60,8 @@ const tests=[
   ["A slow mode contributes 0.02 × 0.99ⁿ to the lag-n covariance. How much does it contribute to the sum over n ≥ 0?",2,"Use the geometric series and include lag zero."]
 ];
 if(window.frameElement?.id==='trExam' && parent.RecordsTraining){
-const {scope,task,sent}=window.frameElement.dataset;
+const {scope,task,sent,course}=window.frameElement.dataset;
+if(course)document.getElementById('courseLink').href='/records#training/'+encodeURIComponent(course);
 const tell=s=>parent.RecordsTraining.examEvent(window,s);
 const $=s=>document.getElementById(s), prefix='rr.workbook.v1.'+scope+'.', read=k=>{try{return JSON.parse(localStorage.getItem(prefix+k))}catch(e){return null}};
 function store(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch(e){return false}}

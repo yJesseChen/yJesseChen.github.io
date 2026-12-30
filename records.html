@@ -765,8 +765,8 @@
   .share-link-row.is-active .share-status-dot { background: #1e8f58; }
   .share-link-row.is-disabled .share-status-dot { background: #c93f3f; }
 </style>
-<link rel="stylesheet" href="/assets/training/training.css?v=en3">
-<script src="/assets/training/training.js?v=en3"></script>
+<link rel="stylesheet" href="/assets/training/training.css?v=en4">
+<script src="/assets/training/training.js?v=en4"></script>
 </head>
 <body>
 
@@ -929,7 +929,7 @@
 
   <aside class="sidebar owner-only" id="sidebarTraining" aria-label="Training plans" style="display:none">
     <button class="tr-drawer-close" aria-label="Close training list" onclick="closeSidebarOnMobile()">×</button>
-    <nav id="trOutline" aria-label="Training list"></nav>
+    <nav id="trCourses" aria-label="Training courses"></nav>
   </aside>
 
   <main>
@@ -956,7 +956,7 @@
         <span>◫</span> Projects <span class="tab-count" id="tabCountProjects">0</span>
       </button>
       <button class="global-tab owner-only" id="tabTraining" style="display:none" onclick="switchSection('training')">
-        <span aria-hidden="true">✎</span> Training <span class="tab-count" id="tabCountTraining">8</span>
+        <span aria-hidden="true">✎</span> Training <span class="tab-count" id="tabCountTraining"></span>
       </button>
     </div>
 
