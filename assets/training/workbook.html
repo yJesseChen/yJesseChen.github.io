@@ -38,7 +38,6 @@ header>div,main{width:min(94%,930px)}main{display:block;padding-top:16px}header 
 <script>
 'use strict';
 const Q=[
-  {"title":"Diagnostic","en":"Diagnostic","read":"Take ten minutes. Send whatever you manage to write and say whether you used a hint.","a":["Four equally likely outcomes","Ω = {1, 2, 3, 4} has four equally likely outcomes. Y takes the values 0, 2, 4, 10 in that order. You learn only whether the outcome lies in {1, 2} or {3, 4}.","Find the conditional expectation of Y given the group. Let a and b be the two group predictions. Expand the mean squared error to prove optimality. How much does the minimum error increase if you must use a single constant?","Write out all four squared errors. Each outcome has the same weight."],"oral":"Which part of your proof used the fact that the predictor only sees the group?"},
   {"title":"Conditional expectation","en":"Conditional expectation","read":"Which events can you distinguish? State the measurability and integral conditions for a conditional expectation. Can a prediction error correlate with information you already have?","a":["Why is the conditional mean optimal?","Let Y ∈ L² and let the σ-algebra G represent the available information. Set m = E[Y | G]. Let g be any square-integrable, G-measurable predictor.","Prove from the definition that E[(Y−g)²] = E[(Y−m)²] + E[(m−g)²]. Explain why the cross term is integrable and why its expectation vanishes. When does g attain the minimum error?","First multiply Y−m by a bounded G-measurable variable. Then handle the unbounded case."],"b":["What is more information worth?","Let A be a future event and G ⊂ H two levels of information. Write p = P(A | G) and q = P(A | H).","Derive the reduction in optimal expected Brier loss from observing H. Give a numerical example. What does zero improvement tell you? Does it imply G = H?","Predict the indicator of A. Separate what you want to predict from what you already know."],"oral":"Can knowing the past change the conditional law without changing the conditional mean? Give an example."},
   {"title":"Markov property","en":"Markov property","read":"The Markov property concerns the entire conditional law of the future given the present. Draw three observations and identify the information a one-step simulator loses when iterated.","a":["One step right, two steps wrong?","U and V are independent stationary Gaussian AR(1) processes with mean zero, variance one and respective coefficients 0.9 and 0.1. Observe Xₙ = (Uₙ + Vₙ)/√2.","Find the true one-step conditional law of X. Start a simulator from the same stationary marginal and repeatedly sample from this law with fresh independent randomness. Compute the lag-2 covariance of each process. Is X Markov?","Write the covariances at lags 0, 1 and 2, then use the bivariate Gaussian conditioning formula."],"b":["Changing the mixture weights","Let U and V be independent stationary Gaussian AR(1) processes with mean zero, variance one and coefficients a and b, where |a|, |b| < 1. Set Xₙ = √p Uₙ + √(1−p) Vₙ for 0 < p < 1.","Derive the lag-2 covariance gap between X and the Markov model obtained by iterating its exact one-step law from stationarity. When is the gap zero? Does the joint law of adjacent observations uniquely determine two-step statistics?","Compare the true lag-2 covariance with the square of the lag-1 covariance."],"oral":"If a simulator gets every adjacent pair right, what is the first statistic you would check next, and why?"},
   {"title":"Bifurcation","en":"Bifurcation","read":"Mark equilibria on a phase line, then draw the direction of motion on each interval. If the linearization vanishes, return to the nonlinear equation.","a":["What does a zero eigenvalue tell you?","Consider dx/dt = μx − x³ with real parameter μ.","Draw a phase line for each sign of μ, including zero. Find the equilibria and classify their stability. At μ = 0, solve explicitly for nonzero initial data and distinguish asymptotic stability from exponential stability.","At the critical parameter, differentiate 1/x² along the solution."],"b":["Same linearization, different stability","Compare dx/dt = −x⁵ and dx/dt = x⁵ near the origin.","Show that their linearizations agree at zero but their stability differs. Find the decay rate for the attracting case. Then analyze the local behavior of x ↦ x − h x⁵ for fixed h > 0.","For a nonzero solution, differentiate x⁻⁴. For the discrete map, compare the absolute values before and after one step."],"oral":"How would you distinguish slow attraction from a neutral equilibrium at a critical parameter?"},
@@ -49,7 +48,6 @@ const Q=[
   {"title":"Long-time error","en":"Long-time error","read":"Distinguish a fixed-lag limit from an infinite sum. Track which constants depend on the slow mode.","a":["Can short lags predict long times?","U and V are independent stationary Gaussian AR(1) processes with mean zero, variance one and respective coefficients 1/2 and 1−ε², where 0 < ε < 1/2. Set Xₙ = √(1−ε) Uₙ + √ε Vₙ.","Let C(n) be the lag-n covariance. Compare X with the stationary Markov model built from its exact one-step law. Compute the lag-2 error and compare the sums of covariances over all n ≥ 0. Explain the different behavior as ε tends to zero.","Sum the geometric series for each mode before sending ε to zero."],"b":["Which assumption restores control?","Take independent stationary Gaussian AR(1) processes U and V with mean zero, variance one and coefficients 0 ≤ a,b ≤ r < 1. Let Xₙ = √p Uₙ + √(1−p) Vₙ with 0 < p < 1.","Compare X with its exact one-step Markov model started in stationarity. Factor the difference of their covariance sums over n ≥ 0 into the lag-2 error times a multiplier. Bound the multiplier using r alone. What goes wrong as r approaches 1?","Sum the true and simulated geometric series separately, then put their difference over a common denominator."],"oral":"What assumption would justify using short-lag evidence to support a long-time prediction? How could you challenge it?"}
 ];
 const tests=[
-  ["The values 1, 3, 7 and 9 are equally likely. Group the first two and the last two. What is the minimum mean squared error using only the group?",1,"Check each value’s distance from its group mean."],
   ["An event has probability 0.2 in one group and 0.8 in the other. The groups are equally likely. How much does knowing the group reduce the optimal expected Brier loss?",0.09,"Compute the population average loss with and without group information."],
   ["Keep the equal mixture and change the AR coefficients to 0.8 and 0.2. What is the true lag-2 covariance minus the simulated one?",0.09,"Check which calculation averages before squaring."],
   ["For dx/dt = 4x − x³, what is the linearization coefficient at the positive equilibrium?",-8,"Find the equilibrium, then evaluate the derivative there."],
@@ -66,7 +64,7 @@ const tell=s=>parent.RecordsTraining.examEvent(window,s);
 const $=s=>document.getElementById(s), prefix='rr.workbook.v1.'+scope+'.', read=k=>{try{return JSON.parse(localStorage.getItem(prefix+k))}catch(e){return null}};
 function store(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch(e){return false}}
 const c=$('pen'), g=c.getContext('2d');
-let week=0,part='a',d,stroke=null,tip=null,back=[],photos={},lastBlob=null;
+let week=1,part='a',d,stroke=null,tip=null,back=[],photos={},lastBlob=null;
 let draftReported=false;
 $('syncLabel').onclick=()=>tell('sync');
 $('sent').onclick=()=>{
@@ -74,7 +72,7 @@ $('sent').onclick=()=>{
  tell('sent');$('sent').textContent='Marked for review';$('sent').disabled=true
 };
 if(sent==='yes'){$('sent').textContent='Marked for review';$('sent').disabled=true}
-const unit=()=>week?'W'+week+'-'+part.toUpperCase():'D0';
+const unit=()=>'W'+week+'-'+part.toUpperCase();
 function persist(){
  if(!d) return;
  if(!draftReported&&(d.typed.trim()||d.pages.some(p=>p.length)||photos[unit()])){
@@ -93,7 +91,7 @@ for(let el of $('modes').children)el.onclick=()=>chooseMode(el.dataset.mode);
 function select(w,p,clean=false){
  if(d&&!clean){if(d.start)stop();persist()}
  week=w;part=p;back=[];stroke=null;tip=null;
- const q=Q[w],data=p==='o'?['Oral exam',q.oral,'Close your notes and speak for two minutes. Write down the key assumption and a one-sentence conclusion. Send both in the training chat for a follow-up question.','Start with one example. Name an assumption and explain what changes if you drop it.']:q[p];
+ const q=Q[w-1],data=p==='o'?['Oral exam',q.oral,'Close your notes and speak for two minutes. Write down the key assumption and a one-sentence conclusion. Send both in the training chat for a follow-up question.','Start with one example. Name an assumption and explain what changes if you drop it.']:q[p];
  const id=unit();if(clean)delete photos[id];
  d=(!clean&&read(id))||{pages:[[]],i:0,typed:'',aid:false,hint:false,started:false,spent:0,start:0,mode:p==='o'?'text':'draw'};
  if(d.mode==='photo'&&!photos[id])d.mode='draw';
@@ -103,7 +101,7 @@ function select(w,p,clean=false){
  $('kind').textContent=id+'   /   '+q.en.toUpperCase();
  $('title').textContent=data[0];$('givens').textContent=data[1];$('ask').textContent=data[2];$('hintText').textContent=data[3];
  $('typed').value=d.typed;$('reading').textContent=q.read;
- $('parts').textContent=w?{a:'Closed-book derivation',b:'Retest',o:'Oral exam'}[p]:'Warm-up';
+ $('parts').textContent={a:'Closed-book derivation',b:'Retest',o:'Oral exam'}[p];
  $('file').value='';closeExport();chooseMode(d.mode);paint();tick();showHelp()
 }
 function showHelp(){$('attempt').textContent=d.aid?'Assisted practice':'No help reported'}
@@ -115,7 +113,7 @@ $('new').onclick=()=>{if(confirm('Save any work you want to keep. Start over and
 $('forget').onclick=()=>{if(!confirm('Clear all drafts and photos for this account on this device? Your results will stay on file.'))return;
  try{for(let k of Object.keys(localStorage))if(k.startsWith(prefix))localStorage.removeItem(k)}catch(e){}
  photos={};draftReported=false;select(week,part,true)};
-const duration=()=>week?(part==='a'?60:part==='b'?45:30):10;
+const duration=()=>part==='a'?60:part==='b'?45:30;
 const elapsed=()=>d.spent+(d.start?Math.max(0,Date.now()-d.start):0);
 function timestr(n){n=Math.floor(Math.abs(n)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function tick(){
@@ -174,7 +172,7 @@ function renderPaper(){
  if(type==='text'){let ctx=surface(50,50).getContext('2d');ctx.font='36px sans-serif';answer=lines(ctx,txt,1430);height=answer.length*57+30}
  if(height>6500){msg('This draft is too long to export. Split it into two parts or send it in the training chat.',true);return}
  const out=surface(width,height+275),ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);
- ctx.fillStyle='#086655';ctx.font='bold 33px sans-serif';ctx.fillText(unit()+'    /    '+Q[week].en,49,63);
+ ctx.fillStyle='#086655';ctx.font='bold 33px sans-serif';ctx.fillText(unit()+'    /    '+Q[week-1].en,49,63);
  ctx.fillStyle='#173449';ctx.font='bold 48px sans-serif';ctx.fillText($('title').textContent,48,137,1435);
  ctx.font='29px sans-serif';ctx.fillText([type==='text'?'Text draft':type==='draw'?'Handwriting':'Photo',d.aid?'With help':'No help reported',d.started?'Time '+timestr(d.spent):'Untimed'].join('     /     '),49,200,1430);
  ctx.fillStyle='#b8cec8';ctx.fillRect(48,235,1440,2);ctx.fillStyle='#153951';
@@ -186,7 +184,7 @@ function renderPaper(){
  let src=out.toDataURL('image/png');if(src.length<100)throw Error();
  $('receipt').src=src;$('saveAs').href=src;$('saveAs').download=unit()+'-'+Date.now()+'.png';
  $('exportArea').hidden=false;$('share').hidden=true;
- $('challenge').textContent=tests[week][0];$('miniQuiz').hidden=false;
+ $('challenge').textContent=tests[week-1][0];$('miniQuiz').hidden=false;
  out.toBlob(b=>{if(!b||$('receipt').src!==src||!navigator.share||!navigator.canShare)return;
  lastBlob=new File([b],unit()+'.png',{type:'image/png'});$('share').hidden=!navigator.canShare({files:[lastBlob]})});
  msg('Save your answer sheet and send it in the training chat.');$('exportArea').scrollIntoView({block:'nearest'})
@@ -196,12 +194,11 @@ $('share').onclick=async()=>{try{if(lastBlob)await navigator.share({files:[lastB
 $('verify').onclick=()=>{
  const z=$('result').value.trim().replaceAll('−','-').split('/').map(s=>s.trim()),x=Number(z[0])/(z.length===2?Number(z[1]):1);
  if(z.some(s=>!s||!Number.isFinite(Number(s)))||z.length>2||!Number.isFinite(x)){$('checkReply').textContent='Enter a number or a fraction with a nonzero denominator.';return}
- $('checkReply').textContent=Math.abs(x-tests[week][1])<1e-5?'Correct numerical answer. Your coach reviews your written derivation and retest separately.':'Try again. '+tests[week][2]
+ $('checkReply').textContent=Math.abs(x-tests[week-1][1])<1e-5?'Correct numerical answer. Your coach reviews your written derivation and retest separately.':'Try again. '+tests[week-1][2]
 };
 function begin(){
  $('trIntro').hidden=true;$('testPage').hidden=false;
- if(task==='D0')select(0,'a');
- else select(Number(task[1]),task.slice(-1).toLowerCase());
+ select(Number(task[1]),task.slice(-1).toLowerCase());
 }
 if(task.endsWith('-B')){
  $('trIntro').innerHTML='<h2>'+task+' · Retest</h2><p>Before opening this problem, check that you passed A without help at least 48 hours ago. If you open it early, use it for practice and ask your coach for a fresh retest.</p><br><button id="begin" class="primary">Start retest</button>';

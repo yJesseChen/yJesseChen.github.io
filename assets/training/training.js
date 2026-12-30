@@ -20,7 +20,7 @@ window.RecordsTraining = (() => {
     const path=requested()?location.hash.slice(10):'';
     const [id,...rest]=path.split('/');
     // Old exercise and result links belong to this course regardless of catalog order.
-    if(/^(D0|W[1-8]-[ABO]|review\/.+)$/.test(path))
+    if(/^(W[1-8]-[ABO]|review\/.+)$/.test(path))
       return {course:courses.find(c=>c.id==='probability-dynamics'),part:path};
     return {course:courses.find(c=>c.id===id),part:rest.join('/')};
   }
@@ -117,7 +117,6 @@ window.RecordsTraining = (() => {
     const key='rr.training.v1.'+owner, path=owner+'/training/spring-2027';
     let data={}, syncLabel='', queued=Promise.resolve(), selected;
     const units = [
-      ["Diagnostic","Four equally likely outcomes",null],
       ["Conditional expectation","Why is the conditional mean optimal?","What is more information worth?","Prediction with limited information","Think of \\(\\mathcal G\\) as the events an instrument can distinguish. A conditional mean \\(m=E[Y\\mid\\mathcal G]\\) must be measurable with respect to \\(\\mathcal G\\). For each observable event \\(A\\), it must satisfy \\(E[m1_A]=E[Y1_A]\\).","Roll a fair die. You learn only whether the outcome \\(Y\\) is odd or even. Predict 3 for odd outcomes and 4 for even outcomes. The residuals sum to zero within each group.","Now predict \\(Y^2\\). Compute both predictions by hand and check them against the definition. Why is a finite second moment useful under squared loss?"],
       ["Markov property","One step right, two steps wrong?","Changing the mixture weights","From adjacent pairs to entire paths","For a Markov process, once you know the present, learning more about the past cannot change the conditional distribution of the future. Comparing only conditional means can miss differences in variance and tails.","Take independent random signs \\(U,V\\), each equally likely to be \\(+1\\) or \\(-1\\). Observe \\(U,V,UV\\) in sequence. Each adjacent pair is independent, yet the first two observations determine the third.","List the four possible paths. Generate paths using only the conditional distributions of adjacent pairs. Find a path that the original process can never produce."],
       ["Bifurcation","What does a zero eigenvalue tell you?","Same linearization, different stability","When linearization is inconclusive","For a one-dimensional autonomous ODE, mark the equilibria on the phase line. At each equilibrium, a negative derivative implies attraction and a positive derivative implies repulsion. If the derivative vanishes, examine the signs of the velocity on either side.","For \\(\\dot x=\\mu-x^2\\) with \\(\\mu>0\\), there are two equilibria. The velocity changes from positive to negative across the right equilibrium and from negative to positive across the left one.","Draw the phase line for \\(\\mu=0\\) and \\(\\mu<0\\). At \\(\\mu=0\\), does the origin attract solutions from both sides?"],
@@ -135,18 +134,18 @@ window.RecordsTraining = (() => {
       return Date.UTC(+parts.year,+parts.month-1,+parts.day);
     }
     const jan4 = Date.UTC(2027,0,4);
-    const weekNow = () => Math.min(8, Math.max(0, 1 + Math.floor((today()-jan4)/(7*day))));
-    const base = w => w ? jan4+(w-1)*7*day : Date.UTC(2026,11,30);
+    const weekNow = () => Math.min(units.length, Math.max(1, 1 + Math.floor((today()-jan4)/(7*day))));
+    const base = w => jan4+(w-1)*7*day;
     const names = ['Reading','Closed-book derivation','Retest','Oral exam'];
-    const tasks = [{id:'D0', w:0, type:'D', label:'Warm-up', title:units[0][1], time:10, date:base(0)}];
-    for(let w=1;w<=8;w++) ['L','A','B','O'].forEach((type,i)=>{
+    const tasks = [];
+    for(let w=1;w<=units.length;w++) ['L','A','B','O'].forEach((type,i)=>{
       tasks.push({id:'W'+w+'-'+type,w,type,label:names[i],time:[45,60,45,30][i],
-        title:[units[w][3],units[w][1],units[w][2],['','Mean vs. conditional law','Testing a one-step simulator','Slow attraction or neutrality?','Accuracy vs. damping','Why the Itô correction matters','Is the observable Markov?','Rare-event relative error','From short to long lags'][w]][i],date:base(w)+2*i*day});
+        title:[units[w-1][3],units[w-1][1],units[w-1][2],['','Mean vs. conditional law','Testing a one-step simulator','Slow attraction or neutrality?','Accuracy vs. damping','Why the Itô correction matters','Is the observable Markov?','Rare-event relative error','From short to long lags'][w]][i],date:base(w)+2*i*day});
     });
     const item = id => tasks.find(t=>t.id===id);
     const isExam = id => item(id) && item(id).type!=='L';
-    const grades = new Set(['pass','retry','reviewed']);
-    const states = new Set(['read','pending','draft','sent','pass','retry','reviewed']);
+    const grades = new Set(['pass','retry']);
+    const states = new Set(['read','pending','draft','sent','pass','retry']);
     // Every entry has a device change time. The review time is the submission time in UTC.
     function merge(...sources) {
       const out={};
@@ -229,7 +228,7 @@ window.RecordsTraining = (() => {
       if(!item(id)||!states.has(s)||grades.has(s))return;
       data=merge(data,local());
       const old=data[id]?.s;
-      if(old===s || old==='pass'||old==='reviewed'||(s==='draft'&&['sent','retry'].includes(old))) return;
+      if(old===s || old==='pass'||(s==='draft'&&['sent','retry'].includes(old))) return;
       data[id]={at:Math.max(Date.now(),(data[id]?.at||0)+1),s,time:0};
       cache();redraw();sync();
     }
@@ -239,16 +238,16 @@ window.RecordsTraining = (() => {
     function due(w){return passed('W'+w+'-A')?data['W'+w+'-A'].time+2*day:null}
     function badge(t) {
       const s=data[t.id]?.s;
-      const text={draft:'Draft',sent:'In review',read:'Read',retry:'Try again',pass:'Passed',reviewed:'Reviewed'};
+      const text={draft:'Draft',sent:'In review',read:'Read',retry:'Try again',pass:'Passed'};
       if(text[s]) return text[s];
       if(t.type==='B'&&due(t.w)) return due(t.w)>Date.now()?'Not due yet':'Ready';
       return t.type==='L'?'Unread':'Not submitted';
     }
-    const done=t=>['read','pass','reviewed'].includes(data[t.id]?.s);
-    const label=w=>w?'W'+w:'D0';
+    const done=t=>['read','pass'].includes(data[t.id]?.s);
+    const label=w=>'W'+w;
     function nextTask() {
       const w=weekNow(), here=tasks.filter(t=>t.w===w);
-      const dueNow=here.filter(t=>t.date<=today()).pop();
+      const dueNow=here.filter(t=>t.date<=today()).pop() || here[0];
       const available=t=>!done(t)&&data[t.id]?.s!=='sent'&&
         (t.type!=='B'||(due(t.w)&&due(t.w)<=Date.now()));
       if(dueNow.type==='B'&&!passed('W'+w+'-A')) {
@@ -275,9 +274,9 @@ window.RecordsTraining = (() => {
     function weekBlock(w,expand) {
       const group=tasks.filter(t=>t.w===w);
       const n=group.filter(done).length;
-      const description=!w?'Ungraded':mastered(w)?'Mastered':passed('W'+w+'-A')?'Retest pending':n+' / 4 done';
+      const description=mastered(w)?'Mastered':passed('W'+w+'-A')?'Retest pending':n+' / 4 done';
       return '<details class="tr-week" data-week="'+w+'" '+(expand?'open':'')+'>'+
-        '<summary><span class="tr-num">'+label(w)+'</span><div><b>'+units[w][0]+'</b></div>'+
+        '<summary><span class="tr-num">'+label(w)+'</span><div><b>'+units[w-1][0]+'</b></div>'+
         '<span class="tr-total">'+description+'</span><span class="tr-chevron">⌄</span></summary>'+
         group.map(row).join('')+'</details>';
     }
@@ -290,8 +289,8 @@ window.RecordsTraining = (() => {
     }
     function redraw() {
       if(current!==view || !root.classList.contains('active'))return;
-      const list=el('trWeeks'), expanded=new Set(list?[...list.querySelectorAll('details[open]')].map(d=>+d.dataset.week):[weekNow(),weekNow()||1]);
-      const count=units.filter((_,w)=>w&&mastered(w)).length;
+      const list=el('trWeeks'), expanded=new Set(list?[...list.querySelectorAll('details[open]')].map(d=>+d.dataset.week):[weekNow()]);
+      const count=units.filter((_,i)=>mastered(i+1)).length;
       const task=nextTask(), focus=task?task.w:weekNow();
       const oldScroll=root.scrollTop;
       if(!list) root.innerHTML='<div class="tr-wrap" id="trWrap"></div><dialog id="trDialog" aria-labelledby="trTitle"></dialog>';
@@ -299,12 +298,12 @@ window.RecordsTraining = (() => {
         '<div class="tr-head"><div><a class="tr-back" href="#training">‹ All courses</a><h2>'+esc(course.title)+'</h2></div>'+
         '<div class="tr-tools"><button id="trSync" data-sync>'+syncLabel+'</button><button data-import>Import results</button></div></div>'+
         '<div class="tr-hero"><div><div class="tr-kicker">'+(task?'UP NEXT / '+task.id+' · '+task.time+' MIN':'NO NEW TASKS')+'</div>'+
-        '<h3>'+(task?task.title:'Waiting for feedback or a retest')+'</h3><span>'+(task?task.label+' · ':'')+units[focus][0]+'</span></div>'+
+        '<h3>'+(task?task.title:'Waiting for feedback or a retest')+'</h3><span>'+(task?task.label+' · ':'')+units[focus-1][0]+'</span></div>'+
         (task?action(task,true):'')+'<div class="tr-meter"><div><b>'+count+' / 8</b> weeks mastered</div><div class="tr-steps">'+
-        units.slice(1).map((q,i)=>'<i class="'+(mastered(i+1)?'full':passed('W'+(i+1)+'-A')?'half':'')+'"></i>').join('')+
+        units.map((q,i)=>'<i class="'+(mastered(i+1)?'full':passed('W'+(i+1)+'-A')?'half':'')+'"></i>').join('')+
         '</div><small>Pass A, then pass B at least 48 hours later.</small></div></div>'+
-        '<div class="tr-line"><h3>Course schedule</h3><button data-expand>'+(expanded.size===9?'Collapse all':'Expand all')+'</button></div>'+
-        '<div id="trWeeks">'+units.map((_,w)=>weekBlock(w,expanded.has(w))).join('')+'</div>'+
+        '<div class="tr-line"><h3>Course schedule</h3><button data-expand>'+(expanded.size===units.length?'Collapse all':'Expand all')+'</button></div>'+
+        '<div id="trWeeks">'+units.map((_,i)=>weekBlock(i+1,expanded.has(i+1))).join('')+'</div>'+
         '<p class="tr-foot">3 hours per week. Tap a status for details. Send your work in the training chat and follow the link in your feedback to import the result. Numerical self-checks are ungraded.</p>';
       if(selected)el('row-'+selected)?.classList.add('tr-selected');
       root.scrollTop=oldScroll;
@@ -317,7 +316,7 @@ window.RecordsTraining = (() => {
       return dialog;
     }
     function lesson(w) {
-      const q=units[w];
+      const q=units[w-1];
       const dialog=modal('W'+w+' · '+q[0],'<div class="tr-lesson"><h4>'+q[3]+'</h4><p>'+q[4]+'</p>'+
         '<h4>Worked example</h4><p>'+q[5]+'</p><h4>Try it without notes</h4><p>'+q[6]+'</p>'+
         '<button class="tr-action tr-primary" data-mark="W'+w+'-L">Mark as read</button></div>');
@@ -326,7 +325,7 @@ window.RecordsTraining = (() => {
     function detail(id) {
       const t=item(id), v=data[id];
       const undo=v?.s==='sent', graded=grades.has(v?.s);
-      const info=t.type==='L'?'When you finish the reading, select “Mark as read”.':t.type==='D'?'The diagnostic is ungraded and does not count toward mastery.':
+      const info=t.type==='L'?'When you finish the reading, select “Mark as read”.':
         t.type==='O'?'Explain your reasoning and key assumptions in English. The oral exam is graded separately. You still need both handwritten tests for mastery.':
         t.type==='A'?'To pass, write a correct derivation without help and explain the key assumptions. If you used a hint, ask for a fresh problem.':
         'Pass A independently, then wait at least 48 hours before attempting a new variant. Ask for a fresh problem if you saw this one early.';
@@ -338,12 +337,12 @@ window.RecordsTraining = (() => {
       const records=[];
       const combined=merge(data,local());
       for (const piece of code.trim().split('_')) {
-        const m=/^(D0|W[1-8]-[ABO])\.([PR])\.(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(piece);
-        if(!m||records.length>=33) throw Error('Paste the complete result code from your feedback.');
+        const m=/^(W[1-8]-[ABO])\.([PR])\.(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(piece);
+        if(!m||records.length>=tasks.length) throw Error('Paste the complete result code from your feedback.');
         const [_,id,result,y,mo,d,h,min]=m;
         const time=Date.UTC(+y,+mo-1,+d,+h,+min);
         if(time<Date.UTC(2026,11,30)||time>Date.now()||new Date(time).toISOString().replace(/\D/g,'').slice(0,12)!==y+mo+d+h+min)throw Error('Invalid submission time.');
-        const s=id==='D0'?'reviewed':result==='P'?'pass':'retry';
+        const s=result==='P'?'pass':'retry';
         const v=combined[id];
         if(v?.time===time&&v.s===s)continue;
         if(v?.time>=time)throw Error('A result already exists for this time or a later attempt. Check the task and submission time.');
@@ -365,7 +364,7 @@ window.RecordsTraining = (() => {
         apply.disabled=true;
         try {
           const rows=receipt(input.value.trim().toUpperCase());
-          result.textContent=rows.length?rows.map(v=>v.id+' · '+({pass:'Passed',retry:'Try again',reviewed:'Reviewed'})[v.s]).join(' / '):'These results are already on file.';
+          result.textContent=rows.length?rows.map(v=>v.id+' · '+({pass:'Passed',retry:'Try again'})[v.s]).join(' / '):'These results are already on file.';
           apply.disabled=!rows.length;
           return rows;
         } catch(e){result.textContent=input.value?e.message:'';return []}
@@ -402,14 +401,14 @@ window.RecordsTraining = (() => {
     function openExam(id) {
       const t=item(id);
       el('loginScreen').style.display='none';
-      document.title=id+' · '+units[t.w][0]+' | Training';
+      document.title=id+' · '+units[t.w-1][0]+' | Training';
       frame=document.createElement('iframe');
       frame.id='trExam';frame.title=document.title;
       frame.dataset.task=id;
       frame.dataset.scope=owner;
       frame.dataset.sent=data[id]?.s==='sent'?'yes':'no';
       frame.dataset.course=course.id;
-      frame.src='/assets/training/workbook.html?v=en4';
+      frame.src='/assets/training/workbook.html?v=en5';
       frame.onload=()=>status(syncLabel);
       document.body.append(frame);
       sync();
