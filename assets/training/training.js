@@ -469,7 +469,7 @@ window.RecordsTraining = (() => {
       frame.dataset.scope=owner;
       frame.dataset.sent=data[id]?.s==='sent'?'yes':'no';
       frame.dataset.course=course.id;
-      frame.src='/assets/training/workbook.html?v=en6';
+      frame.src='/assets/training/workbook.html?v=en8';
       frame.onload=()=>status(syncLabel);
       document.body.append(frame);
       sync();

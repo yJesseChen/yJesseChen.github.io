@@ -4,19 +4,19 @@
 :root{--ink:#172f3b;--fade:#52666e;--green:#056657;--bg:#f4f5f1;--line:#d6dfdd;--tint:#e4f0e9;--paper:#fff;--warning:#995121;color-scheme:light}
 *{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{border-bottom:1px solid var(--line);background:var(--paper)}
 header>div,main{width:min(1120px,94%);margin:auto}header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:16px 0;justify-content:space-between}header strong{letter-spacing:.04em;font-size:18px}header strong:before{content:"∫";background:var(--green);color:white;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;margin-right:12px;font:italic 23px Georgia;vertical-align:middle}header span,.sm{font-size:13px;color:var(--fade)}h1,h2,p{margin:0} h1{font-size:clamp(22px,3vw,31px);font-weight:650;line-height:1.35;letter-spacing:-.02em;margin:6px 0 14px}h2{font-size:17px;line-height:1.5}p+p{margin-top:10px}.eyebrow{font-size:12px;font-weight:650;color:var(--green);letter-spacing:.12em}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px;align-items:start;padding:26px 0 60px}
-button,select,input,textarea,.btn{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 13px;min-height:43px;max-width:100%}button,.btn,select,summary{cursor:pointer}.btn,button{font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:hover,.btn:hover{border-color:var(--green)}button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #34a896;outline-offset:2px}button:disabled{cursor:default;opacity:.5}.primary{background:var(--green);color:white;border-color:var(--green)}.b{background:var(--tint);border-color:var(--tint);color:#16584a}.mono{font:600 17px ui-monospace,Menlo,monospace}
+button,select,input,textarea,.btn{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 13px;min-height:43px;max-width:100%}button,.btn,select,summary{cursor:pointer}.btn,button{font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:hover,.btn:hover{border-color:var(--green)}button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #34a896;outline-offset:2px}button:disabled{cursor:default;opacity:.5}.primary{background:var(--green);color:white;border-color:var(--green)}.b{background:var(--tint);border-color:var(--tint);color:#16584a}
 
 .box{background:white;border:1px solid var(--line);padding:clamp(16px,3vw,30px);border-radius:18px;margin-bottom:16px} .spread{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.switch{display:flex;gap:4px;flex-wrap:wrap}.switch button{border:0;min-height:40px;padding:8px 12px;color:var(--fade)}.switch button[aria-pressed=true]{background:var(--tint);color:var(--green)}
-#question{margin-top:24px}#givens{font-size:17px}#ask{color:#203f50;font-weight:500}#hintText,#exportArea,.call{padding:14px;background:#f0f6f2;border-radius:11px;margin:14px 0 0}#hintText{background:#fff1df;color:#794922}button.link{padding:7px 0;border:0;color:var(--green);background:transparent}#clock.over,#status.verror{color:var(--warning)}#clock{font-size:19px} .sep{margin:19px 0;border:0;border-top:1px solid var(--line)}#pad{margin:14px 0;position:relative;background:white;border-radius:8px;border:1px solid #c7d8d2;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:radial-gradient(#cfdbd8 .8px,transparent .9px);background-size:19px 19px}
-#blank{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;text-align:center;color:#64787d;font-size:14px;padding:18px}#photoView{width:100%;max-height:480px;object-fit:contain;display:block}#paper{margin:16px 0}#typed{width:100%;resize:vertical;min-height:98px}.aux{font-size:13px;color:var(--fade)}.check{display:flex;gap:8px;align-items:center;min-height:42px;font-size:14px}input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--green)}#exportArea img{max-width:100%;max-height:500px;display:block;margin:10px auto;border:1px solid var(--line)}summary{font-size:14px;font-weight:550;color:var(--green);padding:8px 0}details[open] summary{margin-bottom:6px}#checkReply,#status,#syncMsg{font-size:14px;color:var(--green);min-height:12px;overflow-wrap:anywhere}#miniQuiz{margin-top:16px}#sync{margin-top:15px}#code{width:100%;font:15px Menlo,monospace}#mobile{display:none}#result{max-width:190px}#challenge{margin:4px 0 12px}#hintText[hidden], [hidden], #blank[hidden], #photoView[hidden]{display:none!important}input,textarea{min-width:0}footer{font-size:13px;color:var(--fade);margin:8px 4px}#saveAs{margin-right:6px}#timerbutton{min-width:80px}#attempt{color:var(--green)}.padTools{display:flex;flex-wrap:wrap;gap:7px}.padTools button{min-width:51px}
-@media(max-width:790px){header>div,main{width:min(95%,680px)}main{display:block; padding-top:12px}header>div{padding:10px 0}header strong{font-size:16px}header span{font-size:12px}#units,aside progress,.desktop{display:none}#mobile{display:block;flex:1;min-width:120px}aside{margin-bottom:10px;padding:0}#sync{margin:0}#sync summary{padding:6px 2px}.box{padding:15px;margin-bottom:12px;border-radius:13px}#question{margin-top:15px}#givens,#ask{font-size:16px}.row{gap:6px}.switch button{padding:8px 11px}#new{font-size:13px}.padTools button{padding:7px 10px}button,.btn,.switch button{min-height:44px}canvas{background-size:15px 15px}#sync[open]{padding:8px 10px}#clock{font-size:17px}h1{font-size:22px}.aux{font-size:12px}#mobile{font-size:16px}#status{line-height:1.4}}
+#question{margin-top:24px}#givens{font-size:17px}#ask{color:#203f50;font-weight:500}#hintText,#exportArea,.call{padding:14px;background:#f0f6f2;border-radius:11px;margin:14px 0 0}#hintText{background:#fff1df;color:#794922}button.link{padding:7px 0;border:0;color:var(--green);background:transparent}#status.verror{color:var(--warning)} .sep{margin:19px 0;border:0;border-top:1px solid var(--line)}#pad{margin:14px 0;position:relative;background:white;border-radius:8px;border:1px solid #c7d8d2;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:radial-gradient(#cfdbd8 .8px,transparent .9px);background-size:19px 19px}
+#blank{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;text-align:center;color:#64787d;font-size:14px;padding:18px}#photoView{width:100%;max-height:480px;object-fit:contain;display:block}#paper{margin:16px 0}#typed{width:100%;resize:vertical;min-height:98px}.aux{font-size:13px;color:var(--fade)}.check{display:flex;gap:8px;align-items:center;min-height:42px;font-size:14px}input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--green)}#exportArea img{max-width:100%;max-height:500px;display:block;margin:10px auto;border:1px solid var(--line)}summary{font-size:14px;font-weight:550;color:var(--green);padding:8px 0}details[open] summary{margin-bottom:6px}#checkReply,#status,#syncMsg{font-size:14px;color:var(--green);min-height:12px;overflow-wrap:anywhere}#miniQuiz{margin-top:16px}#sync{margin-top:15px}#code{width:100%;font:15px Menlo,monospace}#mobile{display:none}#result{max-width:190px}#challenge{margin:4px 0 12px}#hintText[hidden], [hidden], #blank[hidden], #photoView[hidden]{display:none!important}input,textarea{min-width:0}footer{font-size:13px;color:var(--fade);margin:8px 4px}#saveAs{margin-right:6px}#attempt{color:var(--green)}.padTools{display:flex;flex-wrap:wrap;gap:7px}.padTools button{min-width:51px}
+@media(max-width:790px){header>div,main{width:min(95%,680px)}main{display:block; padding-top:12px}header>div{padding:10px 0}header strong{font-size:16px}header span{font-size:12px}#units,aside progress,.desktop{display:none}#mobile{display:block;flex:1;min-width:120px}aside{margin-bottom:10px;padding:0}#sync{margin:0}#sync summary{padding:6px 2px}.box{padding:15px;margin-bottom:12px;border-radius:13px}#question{margin-top:15px}#givens,#ask{font-size:16px}.row{gap:6px}.switch button{padding:8px 11px}#new{font-size:13px}.padTools button{padding:7px 10px}button,.btn,.switch button{min-height:44px}canvas{background-size:15px 15px}#sync[open]{padding:8px 10px}h1{font-size:22px}.aux{font-size:12px}#mobile{font-size:16px}#status{line-height:1.4}}
 header>div,main{width:min(94%,930px)}main{display:block;padding-top:16px}header a{color:var(--green);font-size:16px;text-decoration:none;font-weight:600;padding:10px 0}header>div{padding:7px 0}#syncLabel{font-size:13px}#sent{margin-top:9px}#syncLabel,#sent{min-height:44px}#parts{color:var(--green);font-size:14px}#trIntro{margin:40px auto;width:min(550px,94%)}
-@media(max-width:540px){header strong{display:none}.box{padding:14px}#timerbutton{padding:7px}header>div{gap:4px}#modes button{font-size:14px;padding-inline:8px}#question,.box{overflow-wrap:anywhere}#exportArea .btn,#exportArea button{margin-top:8px}#syncLabel{max-width:60%;white-space:normal;text-align:right}}
+@media(max-width:540px){header strong{display:none}.box{padding:14px}header>div{gap:4px}#modes button{font-size:14px;padding-inline:8px}#question,.box{overflow-wrap:anywhere}#exportArea .btn,#exportArea button{margin-top:8px}#syncLabel{max-width:60%;white-space:normal;text-align:right}}
 </style></head><body>
 <header><div><a id="courseLink" href="/records#training" target="_top">‹ Course</a><strong>Practice workbook</strong><button class="link" id="syncLabel">Sync progress</button></div></header>
 <div id="trIntro" class="box"><p>Open this test from the Training tab in Records.</p></div><main id="testPage" hidden>
 <section><div class="box">
-<div class="spread"><div id="parts" class="switch"></div><div class="row"><span class="mono" id="clock"></span><button id="timerbutton">Start timer</button></div></div>
+<div id="parts"></div>
 <div id="question"><div class="eyebrow" id="kind"></div><h1 id="title"></h1><p id="givens"></p><p id="ask"></p>
 <div class="spread"><button class="link" id="hint" aria-expanded="false" aria-controls="hintText">Show a hint</button><span class="sm" id="attempt"></span></div><div id="hintText" hidden></div></div>
 </div>
@@ -29,11 +29,11 @@ header>div,main{width:min(94%,930px)}main{display:block;padding-top:16px}header 
 <label class="check"><input id="help" type="checkbox">I used notes or a hint on this attempt</label>
 <div class="spread"><button class="primary" id="finish">Create answer sheet</button><span class="aux" id="saved"></span></div>
 <div id="status" role="status"></div>
-<div id="exportArea" hidden><h2>Answer sheet ready to send</h2><p class="sm">Save the image and send it in the training chat. You can also send the original photo with the task ID, time spent and any hints you used.</p><img id="receipt" alt="Answer sheet with task ID and attempt details"><a download id="saveAs" class="btn primary">Save PNG</a><button id="share" hidden>Share</button> <button id="sent">I sent my work in chat</button></div>
+<div id="exportArea" hidden><h2>Answer sheet ready to send</h2><p class="sm">Save the image and send it in the training chat. You can also send the original photo with the task ID and any hints you used.</p><img id="receipt" alt="Answer sheet with task ID and attempt details"><a download id="saveAs" class="btn primary">Save PNG</a><button id="share" hidden>Share</button> <button id="sent">I sent my work in chat</button></div>
 <section id="miniQuiz" hidden><hr class="sep"><div class="eyebrow">Optional numerical check</div><p id="challenge"></p><div class="row"><input id="result" type="text" placeholder="Decimal or fraction" aria-label="Numerical answer"><button id="verify">Check</button></div><p id="checkReply" role="status"></p></section>
 </div>
 <details class="box"><summary>Review this week’s notes (counts as help)</summary><p id="reading"></p></details>
-<footer>Handwriting and text stay in this browser. Photos last only until you leave or refresh. Only task IDs, times and progress sync. You can keep writing when the timer ends. On a shared device, export your work and clear your drafts.<br><button class="link" id="forget">Clear my drafts on this device</button></footer>
+<footer>Handwriting and text stay in this browser. Photos last only until you leave or refresh. Only task IDs, progress and update timestamps sync. On a shared device, export your work and clear your drafts.<br><button class="link" id="forget">Clear my drafts on this device</button></footer>
 </section></main>
 <script>
 'use strict';
@@ -89,11 +89,13 @@ function chooseMode(m){
 }
 for(let el of $('modes').children)el.onclick=()=>chooseMode(el.dataset.mode);
 function select(w,p,clean=false){
- if(d&&!clean){if(d.start)stop();persist()}
+ if(d&&!clean)persist();
  week=w;part=p;back=[];stroke=null;tip=null;
- const q=Q[w-1],data=p==='o'?['Oral exam',q.oral,'Close your notes and speak for two minutes. Write down the key assumption and a one-sentence conclusion. Send both in the training chat for a follow-up question.','Start with one example. Name an assumption and explain what changes if you drop it.']:q[p];
+ const q=Q[w-1],data=p==='o'?['Oral exam',q.oral,'Close your notes and explain your answer aloud. Write down the key assumption and a one-sentence conclusion. Send both in the training chat for a follow-up question.','Start with one example. Name an assumption and explain what changes if you drop it.']:q[p];
  const id=unit();if(clean)delete photos[id];
- d=(!clean&&read(id))||{pages:[[]],i:0,typed:'',aid:false,hint:false,started:false,spent:0,start:0,mode:p==='o'?'text':'draw'};
+ d=(!clean&&read(id))||{pages:[[]],i:0,typed:'',aid:false,hint:false,mode:p==='o'?'text':'draw'};
+ // Retain the answer when reopening a draft saved by the previous workbook.
+ delete d.started;delete d.spent;delete d.start;
  if(d.mode==='photo'&&!photos[id])d.mode='draw';
  $('help').checked=d.aid;$('help').disabled=d.hint;
  document.querySelector('details.box').open=false;
@@ -102,27 +104,17 @@ function select(w,p,clean=false){
  $('title').textContent=data[0];$('givens').textContent=data[1];$('ask').textContent=data[2];$('hintText').textContent=data[3];
  $('typed').value=d.typed;$('reading').textContent=q.read;
  $('parts').textContent={a:'Closed-book derivation',b:'Retest',o:'Oral exam'}[p];
- $('file').value='';closeExport();chooseMode(d.mode);paint();tick();showHelp()
+ $('file').value='';closeExport();chooseMode(d.mode);paint();showHelp()
 }
 function showHelp(){$('attempt').textContent=d.aid?'Assisted practice':'No help reported'}
 function aid(){if(!d.hint)closeExport();d.hint=true;d.aid=true;$('help').checked=true;$('help').disabled=true;showHelp();persist()}
 $('hint').onclick=()=>{let h=$('hintText');h.hidden=!h.hidden;$('hint').setAttribute('aria-expanded',String(!h.hidden));$('hint').textContent=h.hidden?'Show hint again':'Hide hint';if(!h.hidden)aid()};
 $('help').onchange=()=>{closeExport();d.aid=$('help').checked;showHelp();persist()};
 document.querySelector('details.box').ontoggle=function(){if(this.open)aid()};
-$('new').onclick=()=>{if(confirm('Save any work you want to keep. Start over and clear this draft, photo and timer? Your results will stay on file.')){draftReported=false;select(week,part,true)}};
+$('new').onclick=()=>{if(confirm('Save any work you want to keep. Start over and clear this draft and photo? Your results will stay on file.')){draftReported=false;select(week,part,true)}};
 $('forget').onclick=()=>{if(!confirm('Clear all drafts and photos for this account on this device? Your results will stay on file.'))return;
  try{for(let k of Object.keys(localStorage))if(k.startsWith(prefix))localStorage.removeItem(k)}catch(e){}
  photos={};draftReported=false;select(week,part,true)};
-const duration=()=>part==='a'?60:part==='b'?45:30;
-const elapsed=()=>d.spent+(d.start?Math.max(0,Date.now()-d.start):0);
-function timestr(n){n=Math.floor(Math.abs(n)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function tick(){
- let rem=duration()*60000-elapsed();$('clock').textContent=(rem<0?'+':'')+timestr(rem);$('clock').classList.toggle('over',rem<0);
- $('timerbutton').textContent=d.start?'Pause':d.started?'Resume':'Start timer'
-}
-function run(){if(!d.start){d.start=Date.now();d.started=true;tick();persist()}}
-function stop(){d.spent=elapsed();d.start=0;tick();persist()}
-$('timerbutton').onclick=()=>{if(d.start)stop();else{closeExport();run()}};setInterval(tick,500);
 function line(s){
  if(!s.length)return;g.lineWidth=3.5;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#153951';g.beginPath();g.moveTo(s[0][0],s[0][1]);
  if(s.length===1)g.lineTo(s[0][0]+.3,s[0][1]+.3);else for(let i=1;i<s.length;i++)g.lineTo(s[i][0],s[i][1]);g.stroke()
@@ -136,7 +128,7 @@ function paint(){g.clearRect(0,0,c.width,c.height);for(const s of d.pages[d.i])l
 function xy(e){const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)*c.width/r.width),Math.round((e.clientY-r.top)*c.height/r.height)]}
 $('penOnly').checked=read('penOnly')===true;
 $('penOnly').onchange=()=>store('penOnly',$('penOnly').checked);
-c.onpointerdown=e=>{if(stroke||e.button!==0||($('penOnly').checked&&e.pointerType!=='pen'))return;e.preventDefault();closeExport();run();c.setPointerCapture(e.pointerId);stroke=[xy(e)];tip=e.pointerId;line(stroke);navpad()};
+c.onpointerdown=e=>{if(stroke||e.button!==0||($('penOnly').checked&&e.pointerType!=='pen'))return;e.preventDefault();closeExport();c.setPointerCapture(e.pointerId);stroke=[xy(e)];tip=e.pointerId;line(stroke);navpad()};
 c.onpointermove=e=>{if(!stroke||tip!==e.pointerId)return;e.preventDefault();let p=xy(e),last=stroke[stroke.length-1];if(last[0]!==p[0]||last[1]!==p[1]){line([last,p]);stroke.push(p)}};
 function penup(e){if(stroke&&tip===e.pointerId){d.pages[d.i].push(stroke);stroke=null;tip=null;back=[];navpad();persist()}}
 c.onpointerup=c.onlostpointercapture=c.onpointercancel=penup;
@@ -145,7 +137,7 @@ $('redo').onclick=()=>{if(back.length){d.pages[d.i].push(back.pop());paint();clo
 function turn(i){back=[];d.i=i;paint();persist()}
 $('more').onclick=()=>{if(d.pages.length<5){d.pages.push([]);turn(d.pages.length-1)}};
 $('next').onclick=()=>{if(d.i+1<d.pages.length)turn(d.i+1)};$('prev').onclick=()=>{if(d.i)turn(d.i-1)};
-$('typed').oninput=()=>{run();closeExport();d.typed=$('typed').value;persist()};
+$('typed').oninput=()=>{closeExport();d.typed=$('typed').value;persist()};
 function surface(w,h){let canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas}
 function showPhoto(){const z=photos[unit()];$('photoView').hidden=$('rotate').hidden=!z;if(z)$('photoView').src=z.toDataURL('image/jpeg',.91);else $('photoView').removeAttribute('src')}
 $('file').onchange=async()=>{
@@ -165,7 +157,6 @@ function lines(ctx,s,width){
 function renderPaper(){
  let pages=d.pages.filter(x=>x.length),img=photos[unit()],txt=d.typed.trim(),type=d.mode;
  if(type==='draw'&&!pages.length||type==='photo'&&!img||type==='text'&&!txt){msg('Add some work in the selected mode first. You can stop at the line where you got stuck.',true);return}
- stop();
  let answer=[],height=0,width=1536,imWidth;
  if(type==='draw')height=pages.length*1036;
  if(type==='photo'){imWidth=Math.min(1450,Math.round(2800*img.width/img.height));height=Math.round(imWidth*img.height/img.width)+18}
@@ -174,7 +165,7 @@ function renderPaper(){
  const out=surface(width,height+275),ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);
  ctx.fillStyle='#086655';ctx.font='bold 33px sans-serif';ctx.fillText(unit()+'    /    '+Q[week-1].en,49,63);
  ctx.fillStyle='#173449';ctx.font='bold 48px sans-serif';ctx.fillText($('title').textContent,48,137,1435);
- ctx.font='29px sans-serif';ctx.fillText([type==='text'?'Text draft':type==='draw'?'Handwriting':'Photo',d.aid?'With help':'No help reported',d.started?'Time '+timestr(d.spent):'Untimed'].join('     /     '),49,200,1430);
+ ctx.font='29px sans-serif';ctx.fillText([type==='text'?'Text draft':type==='draw'?'Handwriting':'Photo',d.aid?'With help':'No help reported'].join('     /     '),49,200,1430);
  ctx.fillStyle='#b8cec8';ctx.fillRect(48,235,1440,2);ctx.fillStyle='#153951';
  if(type==='draw'){
  let saved=d.i;pages.forEach((p,i)=>{g.clearRect(0,0,c.width,c.height);for(let s of p)line(s);ctx.drawImage(c,43,256+i*1036);if(i){ctx.fillStyle='#e1eae8';ctx.fillRect(50,238+i*1036,1436,3)}});
