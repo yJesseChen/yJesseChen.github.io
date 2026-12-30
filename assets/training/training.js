@@ -64,6 +64,7 @@ window.RecordsTraining = (() => {
     if(!view){showCatalog();return}
     view.refresh();
     if(part.startsWith('review/'))view.review(part.slice(7));
+    if(/^W[1-8]-L$/.test(part))view.lesson?.(Number(part[1]));
   }
   function exam(){
     const {course,part}=route();
@@ -117,14 +118,14 @@ window.RecordsTraining = (() => {
     const key='rr.training.v1.'+owner, path=owner+'/training/spring-2027';
     let data={}, syncLabel='', queued=Promise.resolve(), selected;
     const units = [
-      ["Conditional expectation","Why is the conditional mean optimal?","What is more information worth?","Prediction with limited information","Think of \\(\\mathcal G\\) as the events an instrument can distinguish. A conditional mean \\(m=E[Y\\mid\\mathcal G]\\) must be measurable with respect to \\(\\mathcal G\\). For each observable event \\(A\\), it must satisfy \\(E[m1_A]=E[Y1_A]\\).","Roll a fair die. You learn only whether the outcome \\(Y\\) is odd or even. Predict 3 for odd outcomes and 4 for even outcomes. The residuals sum to zero within each group.","Now predict \\(Y^2\\). Compute both predictions by hand and check them against the definition. Why is a finite second moment useful under squared loss?"],
-      ["Markov property","One step right, two steps wrong?","Changing the mixture weights","From adjacent pairs to entire paths","For a Markov process, once you know the present, learning more about the past cannot change the conditional distribution of the future. Comparing only conditional means can miss differences in variance and tails.","Take independent random signs \\(U,V\\), each equally likely to be \\(+1\\) or \\(-1\\). Observe \\(U,V,UV\\) in sequence. Each adjacent pair is independent, yet the first two observations determine the third.","List the four possible paths. Generate paths using only the conditional distributions of adjacent pairs. Find a path that the original process can never produce."],
-      ["Bifurcation","What does a zero eigenvalue tell you?","Same linearization, different stability","When linearization is inconclusive","For a one-dimensional autonomous ODE, mark the equilibria on the phase line. At each equilibrium, a negative derivative implies attraction and a positive derivative implies repulsion. If the derivative vanishes, examine the signs of the velocity on either side.","For \\(\\dot x=\\mu-x^2\\) with \\(\\mu>0\\), there are two equilibria. The velocity changes from positive to negative across the right equilibrium and from negative to positive across the left one.","Draw the phase line for \\(\\mu=0\\) and \\(\\mu<0\\). At \\(\\mu=0\\), does the origin attract solutions from both sides?"],
-      ["Gradient flow","Does higher order mean faster descent?","The worst case across two modes","From time stepping to optimization","Along \\(\\dot x=-\\nabla F(x)\\), the energy derivative is \\(-\\|\\nabla F(x)\\|^2\\). Once you discretize, track the objective value and the computational cost of each step.","For \\(F(x)=x^2\\), the update \\(x_{k+1}=-x_k/2\\) flips the sign of the iterate and cuts the objective to a quarter of its previous value.","One method multiplies the amplitude by 0.6 per step using one gradient evaluation. A second method multiplies it by 0.4 using two. Which reduces the energy more over two gradient evaluations?"],
-      ["OU process & generator","Where does the OU variance come from?","Moving the center of mean reversion","From short increments to the generator","The generator measures the instantaneous rate of change of the conditional mean of an observable. Over a time interval of length \\(h\\), a standard Brownian increment has mean zero and variance \\(h\\). The second-order term therefore contributes even after division by \\(h\\) as \\(h\\to0\\).","Starting at \\(x\\), we have \\(E[(x+W_h)^2]-x^2=h\\). For \\(f(x)=x^2\\), this gives \\(Lf=1\\).","Try \\(f(x)=x^3\\). Expand the increment and take expectations, then check the drift term with Itô’s formula."],
-      ["Reversibility","Why is the two-step gap nonnegative?","Without reversibility","Stationarity and reversibility","Stationarity means that one transition preserves the distribution. Reversibility also requires that swapping successive states under this distribution preserves their joint law. For a discrete chain, \\(\\pi_iP_{ij}=\\pi_jP_{ji}\\).","A two-state chain moves from 0 to 1 with probability \\(1/3\\) and from 1 to 0 with probability \\(1/2\\). Its stationary probabilities are \\(3/5\\) and \\(2/5\\), so the probability flow is \\(1/5\\) in each direction.","Given the middle state, write the forward and backward one-step conditional laws. Where do you use Bayes’ rule? Where do you need detailed balance?"],
-      ["First passage","Which exit, and how long?","Scaling length and noise","Stop first, then take expectations","Define the stopping rule and reward first. Apply Dynkin’s formula at the bounded stopping time \\(t\\wedge\\tau\\). Justify any exchange of limits and expectations as \\(t\\to\\infty\\).","A simple symmetric random walk starts at 1 and stops at 0 or 2. It always takes one step. The expected reward for a unit payoff at the right endpoint is \\(1/2\\). A unit reward for each step gives an expected total of 1.","Move the absorbing boundaries to 0 and 3. Write the first-step equations at both interior points for each reward. Compare their boundary values and source terms."],
-      ["Long-time error","Can short lags predict long times?","Which assumption restores control?","From short-lag errors to long-time bounds","Convergence at each fixed lag alone does not justify interchanging a limit and an infinite sum. Look for a bound that is summable over lags and independent of the model parameter.","Let \\(a_N(n)=1/N\\) for \\(1\\le n\\le N\\) and zero elsewhere. At fixed \\(n\\), the sequence tends to zero, but every row sums to 1.","Sketch the first three rows. Halve their heights and double their widths. What can a long-time statistic detect that a pointwise check misses?"]
+      ["Conditional expectation","Why is the conditional mean optimal?","What is more information worth?","Prediction with limited information"],
+      ["Markov property","One step right, two steps wrong?","Changing the mixture weights","From adjacent pairs to entire paths"],
+      ["Bifurcation","What does a zero eigenvalue tell you?","Same linearization, different stability","When linearization is inconclusive"],
+      ["Gradient flow","Does higher order mean faster descent?","The worst case across two modes","From time stepping to optimization"],
+      ["OU process & generator","Where does the OU variance come from?","Moving the center of mean reversion","From short increments to the generator"],
+      ["Reversibility","Why is the two-step gap nonnegative?","Without reversibility","Stationarity and reversibility"],
+      ["First passage","Which exit, and how long?","Scaling length and noise","Stop first, then take expectations"],
+      ["Long-time error","Can short lags predict long times?","Which assumption restores control?","From short-lag errors to long-time bounds"]
     ];
 
     const zone = 'America/New_York', day = 86400000;
@@ -309,17 +310,79 @@ window.RecordsTraining = (() => {
     }
     function modal(title,html) {
       const dialog=el('trDialog');
+      dialog.classList.remove('tr-reader');
+      dialog.onclose=null;
       dialog.innerHTML='<div class="tr-line"><h3 id="trTitle">'+title+'</h3><button aria-label="Close" data-close>✕</button></div>'+html;
       if(!dialog.open)dialog.showModal();
       dialog.scrollTop=0;
       return dialog;
     }
     function lesson(w) {
-      const q=units[w-1];
-      const dialog=modal('W'+w+' · '+q[0],'<div class="tr-lesson"><h4>'+q[3]+'</h4><p>'+q[4]+'</p>'+
-        '<h4>Worked example</h4><p>'+q[5]+'</p><h4>Try it without notes</h4><p>'+q[6]+'</p>'+
-        '<button class="tr-action tr-primary" data-mark="W'+w+'-L">Mark as read</button></div>');
-      if(window.renderMathInElement) renderMathInElement(dialog,{throwOnError:false});
+      const id='W'+w+'-L', hash=courseLink(course)+'/'+id;
+      const dialog=modal('Week '+w+' · '+units[w-1][0],'<p>Opening reading…</p>');
+      history.replaceState(null,'',hash);
+      dialog.onclose=()=>{
+        if(!dialog.open && location.hash===hash)history.replaceState(null,'',courseLink(course));
+      };
+      const show=()=>{
+        if(!dialog.open || !dialog.isConnected || location.hash!==hash)return;
+        const chapter=window.ProbabilityReadings?.[w-1];
+        if(!chapter){
+          dialog.querySelector('p').textContent='Reading unavailable. Reload the page to try again.';
+          return;
+        }
+        const {lead,sections,readings}=chapter;
+        const number=i=>String(i+1).padStart(2,'0');
+        dialog.classList.add('tr-reader');
+        dialog.querySelector('p').remove();
+        dialog.insertAdjacentHTML('beforeend',
+          '<div class="tr-book"><nav aria-label="Reading sections"><div class="tr-kicker">CONTENTS</div>'+
+          sections.map((s,i)=>'<button><span>'+number(i)+'</span>'+esc(s.title)+'</button>').join('')+
+          '</nav><select aria-label="Jump to section">'+sections.map((s,i)=>
+            '<option>'+number(i)+' · '+esc(s.title)+'</option>').join('')+'</select>'+
+          '<article class="tr-lesson" tabindex="0" aria-labelledby="trLessonTitle">'+
+          '<h2 id="trLessonTitle">'+esc(units[w-1][3])+'</h2><p class="tr-lead">'+lead+'</p>'+
+          sections.map((s,i)=>'<section><h4><span>'+number(i)+'</span>'+esc(s.title)+'</h4>'+s.html+'</section>').join('')+
+          '<footer><h5>Further reading</h5>'+readings.map(([title,url])=>
+            '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(title)+' ↗</a>').join('')+
+          '<button class="tr-action tr-primary" data-mark="'+id+'">'+(done(item(id))?'Done':'Mark as read')+'</button></footer>'+
+          '</article></div>');
+        const article=dialog.querySelector('article');
+        if(window.renderMathInElement)renderMathInElement(article,{throwOnError:false});
+        const parts=[...article.querySelectorAll('section')];
+        window.drawProbabilityExample(w,parts);
+        const buttons=[...dialog.querySelectorAll('nav button')];
+        const menu=dialog.querySelector('select');
+        const bookmark=key+'.section.'+w;
+        let active=-1;
+        function highlight(i){
+          if(i===active)return;
+          buttons[active]?.removeAttribute('aria-current');
+          buttons[i].setAttribute('aria-current','location');
+          menu.selectedIndex=active=i;
+          try{localStorage.setItem(bookmark,i)}catch{}
+        }
+        function jump(i){
+          article.scrollTop=i?parts[i].offsetTop-24:0;
+          highlight(i);
+        }
+        menu.onchange=()=>jump(menu.selectedIndex);
+        buttons.forEach((b,i)=>b.onclick=()=>jump(i));
+        article.onscroll=()=>{
+          if(!dialog.open || !article.isConnected)return;
+          const nearEnd=article.scrollTop+article.clientHeight>=article.scrollHeight-2;
+          let i=parts.length-1;
+          if(!nearEnd)while(i>0 && parts[i].offsetTop>article.scrollTop+48)i--;
+          highlight(i);
+        };
+        let start=0;
+        try{start=Number(localStorage.getItem(bookmark))}catch{}
+        jump(parts[start]?start:0);
+        dialog.querySelector('[data-mark]').onclick=()=>{try{localStorage.removeItem(bookmark)}catch{}};
+      };
+      if(document.readyState!=='complete' && (!window.ProbabilityReadings || !window.renderMathInElement))
+        window.addEventListener('load',show,{once:true});
+      else show();
     }
     function detail(id) {
       const t=item(id), v=data[id];
@@ -423,7 +486,7 @@ window.RecordsTraining = (() => {
     function storageChanged(changedKey){
       if(changedKey===key){data=merge(data,local());redraw()}
     }
-    const view={isExam,openExam,examEvent,click,review,refresh,storageChanged};
+    const view={isExam,openExam,examEvent,click,review,lesson,refresh,storageChanged};
     data=merge(local());
     return view;
   }
