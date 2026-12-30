@@ -201,7 +201,7 @@ function begin(){
  select(Number(task[1]),task.slice(-1).toLowerCase());
 }
 if(task.endsWith('-B')){
- $('trIntro').innerHTML='<h2>'+task+' · Retest</h2><p>Before opening this problem, check that you passed A without help at least 48 hours ago. If you open it early, use it for practice and ask your coach for a fresh retest.</p><br><button id="begin" class="primary">Start retest</button>';
+ $('trIntro').innerHTML='<h2>'+task+' · Retest</h2><br><button id="begin" class="primary">Start retest</button>';
  $('begin').onclick=begin;
 }else begin();
 }

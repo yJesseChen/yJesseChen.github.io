@@ -58,10 +58,10 @@ main {min-width:0}
 .tr-hero {display:grid;grid-template-columns:1fr auto auto;gap:clamp(20px,3vw,44px);align-items:center;background:#15365e;color:white;border-radius:16px;padding:25px 30px}
 .tr-hero .tr-kicker {color:#bcd8ff}
 .tr-hero h3 {font-size:22px;margin:7px 0 3px}
-.tr-hero>div>span,.tr-meter small {font-size:13px;color:#dceaff}
+.tr-hero>div>span {font-size:13px;color:#dceaff}
 .tr-meter {max-width:286px;padding:7px 0 7px 30px;border-left:1px solid #456287;font-size:14px}
 .tr-meter b {font-size:23px;margin-right:6px;font-weight:500;font-variant-numeric:tabular-nums}
-.tr-steps {gap:5px;margin:10px 0}
+.tr-steps {gap:5px;margin-top:10px}
 .tr-steps i {display:block;flex:1;border-radius:5px;height:6px;background:#506c90}
 .tr-steps i.full {background:#7ce0c5}
 .tr-steps i.half {background:linear-gradient(90deg,#7ce0c5 50%,#506c90 50%)}
@@ -87,7 +87,6 @@ main {min-width:0}
 #sectionTraining :is(.tr-read,.tr-reviewed,.tr-pass) {color:#086044;background:#dcf6eb}
 #sectionTraining :is(.tr-draft,.tr-sent) {color:#1f589a;background:#e5f1ff}
 #sectionTraining .tr-retry {color:#9f361e;background:#ffebe5}
-.tr-foot {font-size:13px;color:var(--faded);margin-top:20px}
 #trDialog {width:min(94vw,540px);max-height:85dvh;border-radius:16px;border:none;box-shadow:0 16px 45px #0a1c3940;margin:auto;padding:22px 28px 30px;color:inherit}
 #trDialog::backdrop {background:#0e223a70}
 #trDialog .tr-line {margin:0}
@@ -115,7 +114,7 @@ main {min-width:0}
   .tr-tools {width:100%}
   .tr-hero {grid-template-columns:1fr auto;gap:14px;padding:16px}
   .tr-meter {max-width:none;grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 15px;border:none;padding:0}
-  .tr-meter small {grid-column:1/-1}
+  .tr-steps {margin-top:0}
   .tr-meter b {font-size:17px}
   .tr-hero h3 {font-size:18px}
   .tr-hero .tr-kicker {letter-spacing:.03em}

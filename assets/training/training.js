@@ -301,10 +301,9 @@ window.RecordsTraining = (() => {
         '<h3>'+(task?task.title:'Waiting for feedback or a retest')+'</h3><span>'+(task?task.label+' · ':'')+units[focus-1][0]+'</span></div>'+
         (task?action(task,true):'')+'<div class="tr-meter"><div><b>'+count+' / 8</b> weeks mastered</div><div class="tr-steps">'+
         units.map((q,i)=>'<i class="'+(mastered(i+1)?'full':passed('W'+(i+1)+'-A')?'half':'')+'"></i>').join('')+
-        '</div><small>Pass A, then pass B at least 48 hours later.</small></div></div>'+
+        '</div></div></div>'+
         '<div class="tr-line"><h3>Course schedule</h3><button data-expand>'+(expanded.size===units.length?'Collapse all':'Expand all')+'</button></div>'+
-        '<div id="trWeeks">'+units.map((_,i)=>weekBlock(i+1,expanded.has(i+1))).join('')+'</div>'+
-        '<p class="tr-foot">3 hours per week. Tap a status for details. Send your work in the training chat and follow the link in your feedback to import the result. Numerical self-checks are ungraded.</p>';
+        '<div id="trWeeks">'+units.map((_,i)=>weekBlock(i+1,expanded.has(i+1))).join('')+'</div>';
       if(selected)el('row-'+selected)?.classList.add('tr-selected');
       root.scrollTop=oldScroll;
     }
@@ -325,11 +324,9 @@ window.RecordsTraining = (() => {
     function detail(id) {
       const t=item(id), v=data[id];
       const undo=v?.s==='sent', graded=grades.has(v?.s);
-      const info=t.type==='L'?'When you finish the reading, select “Mark as read”.':
-        t.type==='O'?'Explain your reasoning and key assumptions in English. The oral exam is graded separately. You still need both handwritten tests for mastery.':
-        t.type==='A'?'To pass, write a correct derivation without help and explain the key assumptions. If you used a hint, ask for a fresh problem.':
-        'Pass A independently, then wait at least 48 hours before attempting a new variant. Ask for a fresh problem if you saw this one early.';
-      modal(id+' · '+badge(t),'<p>'+info+'</p>'+(t.type==='L'?'':(graded&&v.s!=='retry'?'':'<p>Send your work in the training chat first. The button below only updates your status.</p><button class="tr-action" data-send="'+id+'">'+(undo?'Undo submission status':'I sent my work in chat')+'</button>')+' <button class="tr-action" data-import>Import results</button>'));
+      const submit=graded&&v.s!=='retry'?'':'<button class="tr-action" data-send="'+id+'">'+(undo?'Undo submission status':'I sent my work in chat')+'</button>';
+      const actions=t.type==='L'?action(t):submit+' <button class="tr-action" data-import>Import results</button>';
+      modal(id+' · '+badge(t),'<p>'+esc(t.title)+'</p>'+actions);
     }
     // Receipt example format Wn-A.P.YYYYMMDDhhmm (UTC). This is a coach handoff,
     // not an authentication mechanism. A URL never changes a grade without confirmation.
@@ -348,7 +345,8 @@ window.RecordsTraining = (() => {
         if(v?.time>=time)throw Error('A result already exists for this time or a later attempt. Check the task and submission time.');
         if(id.endsWith('-B')&&s==='pass'){
           const a=combined[id.slice(0,-1)+'A'];
-          if(a?.s!=='pass'||time-a.time<2*day) throw Error('Import a passing result for A first. The retest must be at least 48 hours later.');
+          if(a?.s!=='pass')throw Error('Missing passing result for '+id.slice(0,-1)+'A.');
+          if(time-a.time<2*day)throw Error('Retest submitted too early.');
         }
         if(id.endsWith('-A')&&combined[id.slice(0,-1)+'B']?.s==='pass')throw Error('You already passed this week’s retest. Check the result code.');
         records.push({id,s,time});
@@ -408,7 +406,7 @@ window.RecordsTraining = (() => {
       frame.dataset.scope=owner;
       frame.dataset.sent=data[id]?.s==='sent'?'yes':'no';
       frame.dataset.course=course.id;
-      frame.src='/assets/training/workbook.html?v=en5';
+      frame.src='/assets/training/workbook.html?v=en6';
       frame.onload=()=>status(syncLabel);
       document.body.append(frame);
       sync();
