@@ -765,6 +765,8 @@
   .share-link-row.is-active .share-status-dot { background: #1e8f58; }
   .share-link-row.is-disabled .share-status-dot { background: #c93f3f; }
 </style>
+<link rel="stylesheet" href="/assets/training/training.css">
+<script src="/assets/training/training.js"></script>
 </head>
 <body>
 
@@ -948,6 +950,9 @@
       <button class="global-tab" id="tabProjects" onclick="switchSection('projects')">
         <span>◫</span> Projects <span class="tab-count" id="tabCountProjects">0</span>
       </button>
+      <button class="global-tab owner-only" id="tabTraining" style="display:none" onclick="switchSection('training')">
+        <span aria-hidden="true">✎</span> Training <span class="tab-count" id="tabCountTraining">8</span>
+      </button>
     </div>
 
     <!-- Papers -->
@@ -1047,6 +1052,7 @@
         <div class="project-list" id="projectList"></div>
       </div>
     </div>
+    <section class="section" id="sectionTraining" aria-label="Training" lang="zh-CN"></section>
   </main>
 </div>
 
@@ -3913,6 +3919,10 @@ async function saveProject() {
 // ── Boot ──────────────────────────────────────────────────────────────────────
 async function bootApp(user) {
   currentUserId = user.id;
+  if (window.RecordsTraining) {
+    RecordsTraining.init(user.id, sb);
+    if (RecordsTraining.exam()) return;
+  }
   jobRowCache.clear(); jobsHistoryLoaded = false; jobsMetadataRefreshedAt = 0;
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
@@ -3925,7 +3935,7 @@ async function bootApp(user) {
   renderSidebar();
   renderPapers();
   updateTabCounts();
-  switchSection(state.activeSection);
+  switchSection(window.RecordsTraining?.requested() ? 'training' : state.activeSection);
   startJobsRefresh();
   if (!window.projectMeetingRefresh) window.projectMeetingRefresh = setInterval(renderProjects, 30 * 60 * 1000);
 }
@@ -4633,6 +4643,8 @@ function closeSidebarOnMobile() {
 
 // ── Section switching ─────────────────────────────────────────────────────────
 function switchSection(sec) {
+  const training = window.RecordsTraining;
+  if (sec === 'training' && (isShareMode || !training?.ready(currentUserId))) sec = 'papers';
   if (isShareMode && (sec === 'scientists' || sec === 'jobs' || sec === 'projects')) sec = 'papers';
   state.activeSection = sec; savePrefs();
   ['papers','scientists','rq','notes','proposals'].forEach(s => {
@@ -4647,6 +4659,9 @@ function switchSection(sec) {
   document.getElementById('sectionProposals').classList.toggle('active', sec==='proposals');
   document.getElementById('sectionJobs').classList.toggle('active', sec==='jobs');
   document.getElementById('sectionProjects').classList.toggle('active', sec==='projects');
+  document.getElementById('sectionTraining').classList.toggle('active', sec==='training');
+  document.getElementById('tabTraining').classList.toggle('active', sec==='training');
+  document.body.classList.toggle('training-active', sec==='training');
   document.getElementById('tabPapers').classList.toggle('active', sec==='papers');
   document.getElementById('tabScientists').classList.toggle('active', sec==='scientists');
   document.getElementById('tabRQ').classList.toggle('active', sec==='rq');
@@ -4678,6 +4693,9 @@ function switchSection(sec) {
     if (state.activeJobView === 'history') { jobsHistoryLoaded = false; loadJobHistory(); }
   }
   if (sec==='projects')   { renderProjects(); renderProjectSidebar(); }
+  if (training?.ready(currentUserId)) training.navigate(sec === 'training');
+  const currentTab = document.querySelector('.global-tab.active');
+  if (currentTab) currentTab.scrollIntoView({block:'nearest',inline:'nearest'});
   // On mobile, hide sidebars via display:none only on desktop; on mobile they're overlay
   if (window.innerWidth <= 768) {
     document.querySelectorAll('.sidebar').forEach(s => { s.style.display = ''; s.classList.remove('open'); });

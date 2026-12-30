@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><title>八周手写训练 · Probability & Dynamics</title>
+<style>
+:root{--ink:#172f3b;--fade:#52666e;--green:#056657;--bg:#f4f5f1;--line:#d6dfdd;--tint:#e4f0e9;--paper:#fff;--warning:#995121;color-scheme:light}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}header{border-bottom:1px solid var(--line);background:var(--paper)}
+header>div,main{width:min(1120px,94%);margin:auto}header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:16px 0;justify-content:space-between}header strong{letter-spacing:.04em;font-size:18px}header strong:before{content:"∫";background:var(--green);color:white;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;margin-right:12px;font:italic 23px Georgia;vertical-align:middle}header span,.sm{font-size:13px;color:var(--fade)}h1,h2,p{margin:0} h1{font-size:clamp(22px,3vw,31px);font-weight:650;line-height:1.35;letter-spacing:-.02em;margin:6px 0 14px}h2{font-size:17px;line-height:1.5}p+p{margin-top:10px}.eyebrow{font-size:12px;font-weight:650;color:var(--green);letter-spacing:.12em}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px;align-items:start;padding:26px 0 60px}
+button,select,input,textarea,.btn{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 13px;min-height:43px;max-width:100%}button,.btn,select,summary{cursor:pointer}.btn,button{font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:hover,.btn:hover{border-color:var(--green)}button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #34a896;outline-offset:2px}button:disabled{cursor:default;opacity:.5}.primary{background:var(--green);color:white;border-color:var(--green)}.b{background:var(--tint);border-color:var(--tint);color:#16584a}.mono{font:600 17px ui-monospace,Menlo,monospace}
+
+.box{background:white;border:1px solid var(--line);padding:clamp(16px,3vw,30px);border-radius:18px;margin-bottom:16px} .spread{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.switch{display:flex;gap:4px;flex-wrap:wrap}.switch button{border:0;min-height:40px;padding:8px 12px;color:var(--fade)}.switch button[aria-pressed=true]{background:var(--tint);color:var(--green)}
+#question{margin-top:24px}#givens{font-size:17px}#ask{color:#203f50;font-weight:500}#hintText,#exportArea,.call{padding:14px;background:#f0f6f2;border-radius:11px;margin:14px 0 0}#hintText{background:#fff1df;color:#794922}button.link{padding:7px 0;border:0;color:var(--green);background:transparent}#clock.over,#status.verror{color:var(--warning)}#clock{font-size:19px} .sep{margin:19px 0;border:0;border-top:1px solid var(--line)}#pad{margin:14px 0;position:relative;background:white;border-radius:8px;border:1px solid #c7d8d2;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:radial-gradient(#cfdbd8 .8px,transparent .9px);background-size:19px 19px}
+#blank{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;text-align:center;color:#64787d;font-size:14px;padding:18px}#photoView{width:100%;max-height:480px;object-fit:contain;display:block}#paper{margin:16px 0}#typed{width:100%;resize:vertical;min-height:98px}.aux{font-size:13px;color:var(--fade)}.check{display:flex;gap:8px;align-items:center;min-height:42px;font-size:14px}input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--green)}#exportArea img{max-width:100%;max-height:500px;display:block;margin:10px auto;border:1px solid var(--line)}summary{font-size:14px;font-weight:550;color:var(--green);padding:8px 0}details[open] summary{margin-bottom:6px}#checkReply,#status,#syncMsg{font-size:14px;color:var(--green);min-height:12px;overflow-wrap:anywhere}#miniQuiz{margin-top:16px}#sync{margin-top:15px}#code{width:100%;font:15px Menlo,monospace}#mobile{display:none}#result{max-width:150px}#challenge{margin:4px 0 12px}#hintText[hidden], [hidden], #blank[hidden], #photoView[hidden]{display:none!important}input,textarea{min-width:0}footer{font-size:13px;color:var(--fade);margin:8px 4px}#saveAs{margin-right:6px}#timerbutton{min-width:80px}#attempt{color:var(--green)}.padTools{display:flex;flex-wrap:wrap;gap:7px}.padTools button{min-width:51px}
+@media(max-width:790px){header>div,main{width:min(95%,680px)}main{display:block; padding-top:12px}header>div{padding:10px 0}header strong{font-size:16px}header span{font-size:12px}#units,aside progress,.desktop{display:none}#mobile{display:block;flex:1;min-width:120px}aside{margin-bottom:10px;padding:0}#sync{margin:0}#sync summary{padding:6px 2px}.box{padding:15px;margin-bottom:12px;border-radius:13px}#question{margin-top:15px}#givens,#ask{font-size:16px}.row{gap:6px}.switch button{padding:8px 11px}#new{font-size:13px}.padTools button{padding:7px 10px}button,.btn,.switch button{min-height:44px}canvas{background-size:15px 15px}#sync[open]{padding:8px 10px}#clock{font-size:17px}h1{font-size:22px}.aux{font-size:12px}#mobile{font-size:16px}#status{line-height:1.4}}
+header>div,main{width:min(94%,930px)}main{display:block;padding-top:16px}header a{color:var(--green);font-size:16px;text-decoration:none;font-weight:600;padding:10px 0}header>div{padding:7px 0}#syncLabel{font-size:13px}#sent{margin-top:9px}#syncLabel,#sent{min-height:44px}#parts{color:var(--green);font-size:14px}#trIntro{margin:40px auto;width:min(550px,94%)}
+@media(max-width:540px){header strong{display:none}.box{padding:14px}#timerbutton{padding:7px}header>div{gap:4px}}
+</style></head><body>
+<header><div><a href="/records#training" target="_top">‹　Training</a><strong>手写训练</strong><button class="link" id="syncLabel">进度同步</button></div></header>
+<div id="trIntro" class="box"><p>请从 Records 的 Training 打开本次测试。</p></div><main id="testPage" hidden>
+<section><div class="box">
+<div class="spread"><div id="parts" class="switch"></div><div class="row"><span class="mono" id="clock"></span><button id="timerbutton">开始计时</button></div></div>
+<div id="question"><div class="eyebrow" id="kind"></div><h1 id="title"></h1><p id="givens"></p><p id="ask"></p>
+<div class="spread"><button class="link" id="hint" aria-expanded="false" aria-controls="hintText">我卡住了 · 给一个提示</button><span class="sm" id="attempt"></span></div><div id="hintText" hidden></div></div>
+</div>
+<div class="box">
+<div class="spread"><div class="switch" id="modes"><button data-mode="draw" aria-pressed="true">手写</button><button data-mode="photo">拍照导入</button><button data-mode="text">文字草稿</button></div><button id="new" class="link">另起一次练习</button></div>
+<div id="draw"><label class="check"><input type="checkbox" id="penOnly">仅用笔 · 忽略手指和手掌</label><div id="pad"><canvas width="1450" height="1000" id="pen" aria-label="用笔或手指写下推导，也可以选择拍照导入"></canvas><div id="blank">在此手写，或直接把纸笔照片发到对话</div></div><div class="spread"><div class="padTools"><button id="undo">撤销</button><button id="redo">重做</button><button id="more">加一页</button></div><div class="row"><button aria-label="上一页" id="prev">‹</button><span class="sm" id="page"></span><button aria-label="下一页" id="next">›</button></div></div></div>
+<div id="photo" hidden><div id="paper"><label for="file" class="btn b">选择手稿照片</label><input type="file" id="file" accept="image/*" hidden><button id="rotate" hidden>旋转</button><p id="photoMsg" class="sm">本次仅导入一张照片。照片只在当前页面中使用，刷新前请导出。</p><img id="photoView" alt="手稿预览" hidden></div></div>
+<div id="text" hidden><textarea id="typed" placeholder="记录口试提纲，或写出你卡住的那一步。正式证明请交手写版。" aria-label="口试或文字草稿"></textarea></div>
+<hr class="sep">
+<label class="check"><input id="help" type="checkbox">这次参考了资料或提示</label>
+<div class="spread"><button class="primary" id="finish">生成答卷</button><span class="aux" id="saved"></span></div>
+<div id="status" role="status"></div>
+<div id="exportArea" hidden><h2>答卷已生成，尚未交给教练</h2><p class="sm">把下图保存后发回原对话。也可以直接在对话中发原始照片，注明题号、用时和是否看了提示。</p><img id="receipt" alt="含题号和作答记录的答卷"><a download id="saveAs" class="btn primary">保存 PNG</a><button id="share" hidden>系统分享</button> <button id="sent">我已发回对话 · 标记待批改</button></div>
+<section id="miniQuiz" hidden><hr class="sep"><div class="eyebrow">额外自测 · 仅检查数值</div><p id="challenge"></p><div class="row"><input id="result" type="text" placeholder="小数或分数" aria-label="自测数值"><button id="verify">检查</button></div><p id="checkReply" role="status"></p></section>
+</div>
+<details class="box"><summary>本周读什么？打开后记作参考资料</summary><p id="reading"></p></details>
+<footer>笔迹和文字仅保留在此浏览器，照片仅本次有效。只同步题号、时间和进度。计时到点仍可继续写。使用共享设备时，记得保存后清理本地草稿。<br><button class="link" id="forget">清除此账号在本机的练习草稿</button></footer>
+</section></main>
+<script>
+'use strict';
+const Q=[{"title":"起点诊断","en":"Diagnostic","read":"先做十分钟，写到哪交到哪。纸上注明是否看过提示。","a":["四个等可能的结果","Ω = {1,2,3,4}，四个结果等可能。Y 依次取 0、2、4、10。你只能知道结果落在 {1,2} 还是 {3,4}。","写出基于这条信息的条件期望。若两组预测值分别是 a 和 b，直接展开均方误差，证明你的预测最优。最后说明只允许一个常数时最小误差多了多少。","把四个误差的平方写全，每个结果的权重相同。"],"oral":"Which part of your proof used the fact that the predictor only sees the group?"},{"title":"条件期望","en":"Conditional expectation","read":"把信息理解成能区分哪些事件。先写条件期望定义中的可测性和积分条件，再想预测误差能否与已知信息相关。","a":["为什么条件均值最优？","Y ∈ L²，已知信息为 σ-algebra G。令 m = E[Y | G]，g 为任意 G-可测的平方可积预测。","从定义证明 E[(Y−g)²] = E[(Y−m)²] + E[(m−g)²]。单独写出交叉项为何消失、为何能取期望、何时取等。","先用有界的 G-可测随机变量乘 Y−m，再处理无界的情形。"],"b":["多一条信息值多少？","A 是未来事件，G ⊂ H 是两级信息。记 p = P(A | G)，q = P(A | H)。","求额外信息带来的最优 Brier loss 降低量，并给出一次具体计算。再解释改善为零意味着什么，能否推出两级信息相同？","把事件指标当成预测目标。区分预测的对象和已有信息。"],"oral":"Can knowing the past change the conditional law without changing the conditional mean? Give an example."},{"title":"有限记忆","en":"Markov property","read":"Markov property 讨论给定现在时未来的完整条件分布。画出三帧数据，标出反复调用一步模型时丢掉的信息。","a":["一步准确，两步呢？","U、V 是独立、零均值、单位方差的平稳 Gaussian AR(1)，系数分别为 0.9 和 0.1。观察 Xₙ = (Uₙ+Vₙ)/√2。","求真实的一步条件分布。以相同平稳初值重复使用该分布并逐步独立抽样。分别算真实与生成过程的 lag-2 covariance，判断 X 是否为 Markov。","先写 lag 0、1、2 的 covariance，再用二元 Gaussian 条件公式。"],"b":["隐藏权重变了","沿用两个独立标准平稳 Gaussian AR(1)，系数 a、b 满足 |a|,|b| < 1。令 Xₙ = √p Uₙ + √(1−p) Vₙ，0 < p < 1。","推导真实与一步 Markov 模型的 lag-2 covariance 差，说明何时为零。若只知道一对相邻样本的联合分布，能唯一决定两步统计量吗？","把真实 lag-2 covariance 与 lag-1 covariance 的平方对照。"],"oral":"If a simulator gets every adjacent pair right, what is the first statistic you would check next, and why?"},{"title":"局部稳定性","en":"Bifurcation","read":"在 phase line 上先标平衡点，再标每段运动方向。线性化为零时，需要回到原方程。","a":["零特征值能告诉你什么？","考虑 dx/dt = μx−x³，μ 为实参数。","分三种参数情况画 phase line。求平衡点与稳定性。μ = 0 时显式解出非零初值的轨道，区分渐近稳定与指数稳定。","在临界参数处试着对 1/x² 求导。"],"b":["同一个线性化","比较 dx/dt = −x⁵ 和 dx/dt = x⁵ 在原点附近的解。","证明两者在零点的线性化完全相同，稳定性却不同。写出稳定一侧的衰减率，再判断离散迭代 x ↦ x−h x⁵ 在固定 h > 0 时的局部行为。","先研究非零解的 x⁻⁴，再比较一次迭代前后的绝对值。"],"oral":"How would you distinguish slow attraction from a neutral equilibrium at a critical parameter?"},{"title":"梯度流与优化","en":"Gradient flow","read":"连续流看轨道和能量，离散算法还要问每次更新花多少钱。注意 amplification factor 与能量比值的区别。","a":["二阶就一定降得快吗？","F(x) = λx²/2，λ > 0。由梯度流出发，步长 h > 0。","推导 forward Euler、backward Euler、implicit midpoint 的放大因子与严格收缩区间。取 hλ = 10，比较两种隐式方法一步之后的目标函数比值。","先分别写离散更新式，再解出新旧状态的比例。"],"b":["两个模态的最坏情况","F(x,y) = (x²+9y²)/2。用一个共同的常步长 h 做 gradient descent。","推导最坏情况下的欧氏范数收缩因子。求使该因子最小的正步长，证明最优性，并报告最坏目标函数比值。","先分别画两个模态对应的放大因子绝对值。"],"oral":"Why can a second-order time integrator damp a stiff mode more slowly than a first-order one?"},{"title":"随机微积分","en":"OU process & generator","read":"先说清 generator 作用在什么函数上。把 Itô correction 和取期望之后消失的随机积分分开写。","a":["OU 的极限方差从哪里来？","dX = −λX dt + σ dW，X₀ = x，λ,σ > 0，W 为标准 Brownian motion。","写出 generator。分别对 x 和 x² 用 Itô formula，推导一阶矩、二阶矩和极限方差。指出随机积分均值为零的条件。","展开 d(X²) 时检查 quadratic variation。"],"b":["漂移中心移动了","dX = −2(X−3)dt + 2dW，X₀ = x。","求条件均值和方差，并由 Markov property 写出正时间 s、t 时 Xₛ 与 Xₛ₊ₜ 的 covariance。说明为什么不能直接代入平稳方差。","先平移坐标，再给定时刻 s 的信息。"],"oral":"What disappears if you apply an ordinary chain rule to the square of a diffusion?"},{"title":"可逆性","en":"Reversibility","read":"平稳性与时间反转分开检查。给定中点的完整状态，比较过去和未来两个条件均值。","a":["两步误差为什么非负？","Zₙ = (Xₙ,Yₙ) 是平稳可逆 Markov chain，Xₙ 为实值且二阶矩有限。另一条链从 X 的平稳边缘出发，重复使用真实 X 的一步条件分布。","证明真实与生成的 lag-2 autocovariance 之差等于 E[Var(E[X₂ | Z₁] | X₁)]。分别标出 Markov 性、平稳性、可逆性用在哪一步。","把两端的乘积先条件在中点。先针对完整链，再针对可见链。"],"b":["拿掉可逆性","完整状态在 0、1、2 三点环上每步顺时针移一格，初始均匀。只观察状态是否为 0 的指标 X。","求 X 的一步转移矩阵，分别算真实与一步 Markov 模型的 lag-2 covariance。画出中点关系，找出可逆性缺失后失效的等式。","枚举三个可能的起点。两条链都从同一平稳边缘出发。"],"oral":"Does a zero covariance gap for a single observable establish that the observed process is Markov?"},{"title":"首次到达","en":"First passage","read":"区分退出时得到一次奖励与停留期间持续累计时间。尝试从同一个 stopped process 写出两个边值问题。","a":["先到哪儿，等多久？","Xₜ = x + Wₜ，0 < x < 1，W 为标准 Brownian motion。τ 为首次离开 (0,1) 的时刻。","用 stopped Dynkin formula 推导先从右端退出的概率与平均退出时间的边值问题。求解、核对边界，并说明取极限如何合理。","两个问题分别核对 source term 和 boundary data。考虑先停到 t 与 τ 中的较小者。"],"b":["换长度与噪声尺度","Xₜ = x + σWₜ，0 < x < L，σ,L > 0。τ 为首次离开 (0,L) 的时刻。","独立推出右端退出概率和平均退出时间。把 x/L 固定，长度和噪声强度同时翻倍，两者怎样变化？再解释连续退出与网格监测的区别。","先求 generator，最后用 Brownian scaling 检验量纲。"],"oral":"Can a small absolute error guarantee an accurate relative error for a rare crossing event?"},{"title":"隐藏慢模态","en":"Long-time error","read":"区分固定步数取极限和无穷求和。特别留意各个估计的常数是否依赖慢模态。","a":["短时间准确，长期呢？","U、V 独立，均为标准平稳 Gaussian AR(1)，系数为 1/2 和 1−ε²，0 < ε < 1/2。Xₙ = √(1−ε) Uₙ + √ε Vₙ。","令 C(n) 为 lag-n covariance。比较真实过程与其精确一步 Markov 模型的 lag-2 误差，以及从 n = 0 起的 covariance 无穷和。解释两种结论为何能同时成立。","先对每个模态求几何级数，再考虑 ε 趋零。"],"b":["哪条假设能救回结论？","两个独立标准平稳 Gaussian AR(1) 的系数满足 0 ≤ a,b ≤ r < 1。Xₙ = √p Uₙ + √(1−p) Vₙ，0 < p < 1。","将真实过程和精确一步 Markov 模型的 covariance 无穷和之差化简成 lag-2 误差乘一个因子。给出只依赖 r 的上界，解释 r 逼近 1 的风险。","分别把真实与生成的几何级数求和，再通分。"],"oral":"What assumption would justify using short-lag evidence to support a long-time prediction? How could you challenge it?"}];
+const tests=[["另一组等可能的数 1、3、7、9，仍按前两项和后两项分组。最优分组预测的均方误差是多少？",1,"核对四个样本各自与组均值的距离。"],["A 在两组中的概率为 0.2、0.8，两组等可能。知道组别比完全不知道少多少最优 Brier loss？",0.09,"先分别算两种信息下的群体平均损失。"],["保持等权混合，把 AR 系数换成 0.8、0.2。真实 lag-2 covariance 减去生成值是多少？",0.09,"注意先取平均还是先平方。"],["对 dx/dt = 4x−x³，在正平衡点处的线性化系数是多少？",-8,"先找正平衡点，再代入右端的导数。"],["令 hλ = 6，implicit midpoint 做一步后，目标函数值占原值的多少？",0.25,"比较的是函数值，先核对变量的比例。"],["OU 过程漂移为 −2X，噪声系数为 4。平稳方差是多少？",4,"看二阶矩在平稳时的变化率。"],["平稳可逆系统里，若中点前向条件均值在每个可见状态下的条件方差均为 0.3，两步协方差差值是多少？",0.3,"在中点条件化后再对可见状态积分。"],["标准 Brownian motion 从 1 出发，离开 (0,4) 的平均时间是多少？",3,"重新写出两端边界，而后确认时间尺度。"],["若 covariance 中慢项为 0.02 × 0.99ⁿ，从 n = 0 起这一项对总和贡献多少？",2,"使用几何级数，并保留零时刻。"]];
+if(window.frameElement?.id==='trExam' && parent.RecordsTraining){
+const {scope,task,sent}=window.frameElement.dataset;
+const tell=s=>parent.RecordsTraining.examEvent(window,s);
+const $=s=>document.getElementById(s), prefix='rr.workbook.v1.'+scope+'.', read=k=>{try{return JSON.parse(localStorage.getItem(prefix+k))}catch(e){return null}};
+function store(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch(e){return false}}
+const c=$('pen'), g=c.getContext('2d');
+let week=0,part='a',d,stroke=null,tip=null,back=[],photos={},lastBlob=null;
+let draftReported=false;
+$('syncLabel').onclick=()=>tell('sync');
+$('sent').onclick=()=>{
+ if(!confirm('确认已在训练对话中发送答案？此按钮只标记进度，不上传答卷。'))return;
+ tell('sent');$('sent').textContent='已标记待批改';$('sent').disabled=true
+};
+if(sent==='yes'){$('sent').textContent='已标记待批改';$('sent').disabled=true}
+const unit=()=>week?'W'+week+'-'+part.toUpperCase():'D0';
+function persist(){
+ if(!d) return;
+ if(!draftReported&&(d.typed.trim()||d.pages.some(p=>p.length)||photos[unit()])){
+   draftReported=true;tell('draft');
+ }
+ $('saved').textContent=store(unit(),d)?(d.mode==='photo'?'照片未持久保存':'此设备草稿已保存'):'本次仅在内存中，请先导出';
+}
+function closeExport(){lastBlob=null;$('receipt').removeAttribute('src');$('saveAs').removeAttribute('href');$('exportArea').hidden=true;$('miniQuiz').hidden=true;$('result').value='';$('checkReply').textContent='';msg('')}
+function msg(t,err=false){$('status').textContent=t;$('status').classList.toggle('verror',err)}
+function chooseMode(m){
+ if(d.mode!==m)closeExport();d.mode=m;
+ for(let el of $('modes').children){el.setAttribute('aria-pressed',String(el.dataset.mode===m));$(el.dataset.mode).hidden=el.dataset.mode!==m}
+ if(m==='photo')showPhoto();persist()
+}
+for(let el of $('modes').children)el.onclick=()=>chooseMode(el.dataset.mode);
+function select(w,p,clean=false){
+ if(d&&!clean){if(d.start)stop();persist()}
+ week=w;part=p;back=[];stroke=null;tip=null;
+ const q=Q[w],data=p==='o'?['英文口试',q.oral,'先合上材料，讲两分钟。写下核心假设与一句结论，发回对话接受追问。','从一个具体例子起步，指出一条假设和拿掉它的后果。']:q[p];
+ const id=unit();if(clean)delete photos[id];
+ d=(!clean&&read(id))||{pages:[[]],i:0,typed:'',aid:false,hint:false,started:false,spent:0,start:0,mode:p==='o'?'text':'draw'};
+ if(d.mode==='photo'&&!photos[id])d.mode='draw';
+ $('help').checked=d.aid;$('help').disabled=d.hint;
+ document.querySelector('details.box').open=false;
+ $('hintText').hidden=true;$('hint').textContent='我卡住了 · 给一个提示';$('hint').setAttribute('aria-expanded','false');
+ $('kind').textContent=id+'   /   '+q.en.toUpperCase();
+ $('title').textContent=data[0];$('givens').textContent=data[1];$('ask').textContent=data[2];$('hintText').textContent=data[3];
+ $('typed').value=d.typed;$('reading').textContent=q.read;
+ $('parts').textContent=w?{a:'闭卷推导',b:'变式复测',o:'英文口试'}[p]:'热身诊断';
+ $('file').value='';closeExport();chooseMode(d.mode);paint();tick();showHelp()
+}
+function showHelp(){$('attempt').textContent=d.aid?'有辅助 · 练习':'无提示 · 自报'}
+function aid(){if(!d.hint)closeExport();d.hint=true;d.aid=true;$('help').checked=true;$('help').disabled=true;showHelp();persist()}
+$('hint').onclick=()=>{let h=$('hintText');h.hidden=!h.hidden;$('hint').setAttribute('aria-expanded',String(!h.hidden));$('hint').textContent=h.hidden?'再看提示':'收起提示';if(!h.hidden)aid()};
+$('help').onchange=()=>{closeExport();d.aid=$('help').checked;showHelp();persist()};
+document.querySelector('details.box').ontoggle=function(){if(this.open)aid()};
+$('new').onclick=()=>{if(confirm('先保存需要保留的答卷。另起练习会清空本题的笔迹、照片和计时，批改记录不会变。')){draftReported=false;select(week,part,true)}};
+$('forget').onclick=()=>{if(!confirm('清除此账号在本机的所有练习草稿和照片？批改记录不变。'))return;
+ try{for(let k of Object.keys(localStorage))if(k.startsWith(prefix))localStorage.removeItem(k)}catch(e){}
+ photos={};draftReported=false;select(week,part,true)};
+const duration=()=>week?(part==='a'?60:part==='b'?45:30):10;
+const elapsed=()=>d.spent+(d.start?Math.max(0,Date.now()-d.start):0);
+function timestr(n){n=Math.floor(Math.abs(n)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function tick(){
+ let rem=duration()*60000-elapsed();$('clock').textContent=(rem<0?'+':'')+timestr(rem);$('clock').classList.toggle('over',rem<0);
+ $('timerbutton').textContent=d.start?'暂停':d.started?'继续':'开始计时'
+}
+function run(){if(!d.start){d.start=Date.now();d.started=true;tick();persist()}}
+function stop(){d.spent=elapsed();d.start=0;tick();persist()}
+$('timerbutton').onclick=()=>{if(d.start)stop();else{closeExport();run()}};setInterval(tick,500);
+function line(s){
+ if(!s.length)return;g.lineWidth=3.5;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#153951';g.beginPath();g.moveTo(s[0][0],s[0][1]);
+ if(s.length===1)g.lineTo(s[0][0]+.3,s[0][1]+.3);else for(let i=1;i<s.length;i++)g.lineTo(s[i][0],s[i][1]);g.stroke()
+}
+function navpad(){
+ $('blank').hidden=!!(d.pages[d.i].length||stroke);
+ $('page').textContent=(d.i+1)+' / '+d.pages.length;$('undo').disabled=!d.pages[d.i].length;$('redo').disabled=!back.length;
+ $('prev').disabled=d.i===0;$('next').disabled=d.i===d.pages.length-1;$('more').disabled=d.pages.length>=5
+}
+function paint(){g.clearRect(0,0,c.width,c.height);for(const s of d.pages[d.i])line(s);navpad()}
+function xy(e){const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)*c.width/r.width),Math.round((e.clientY-r.top)*c.height/r.height)]}
+$('penOnly').checked=read('penOnly')===true;
+$('penOnly').onchange=()=>store('penOnly',$('penOnly').checked);
+c.onpointerdown=e=>{if(stroke||e.button!==0||($('penOnly').checked&&e.pointerType!=='pen'))return;e.preventDefault();closeExport();run();c.setPointerCapture(e.pointerId);stroke=[xy(e)];tip=e.pointerId;line(stroke);navpad()};
+c.onpointermove=e=>{if(!stroke||tip!==e.pointerId)return;e.preventDefault();let p=xy(e),last=stroke[stroke.length-1];if(last[0]!==p[0]||last[1]!==p[1]){line([last,p]);stroke.push(p)}};
+function penup(e){if(stroke&&tip===e.pointerId){d.pages[d.i].push(stroke);stroke=null;tip=null;back=[];navpad();persist()}}
+c.onpointerup=c.onlostpointercapture=c.onpointercancel=penup;
+$('undo').onclick=()=>{if(d.pages[d.i].length){back.push(d.pages[d.i].pop());paint();closeExport();persist()}};
+$('redo').onclick=()=>{if(back.length){d.pages[d.i].push(back.pop());paint();closeExport();persist()}};
+function turn(i){back=[];d.i=i;paint();persist()}
+$('more').onclick=()=>{if(d.pages.length<5){d.pages.push([]);turn(d.pages.length-1)}};
+$('next').onclick=()=>{if(d.i+1<d.pages.length)turn(d.i+1)};$('prev').onclick=()=>{if(d.i)turn(d.i-1)};
+$('typed').oninput=()=>{run();closeExport();d.typed=$('typed').value;persist()};
+function surface(w,h){let canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas}
+function showPhoto(){const z=photos[unit()];$('photoView').hidden=$('rotate').hidden=!z;if(z)$('photoView').src=z.toDataURL('image/jpeg',.91);else $('photoView').removeAttribute('src')}
+$('file').onchange=async()=>{
+ let f=$('file').files[0];if(!f)return;const s=d,url=URL.createObjectURL(f);let im=new Image();
+ try{im.src=url;await im.decode();if(s!==d)return;
+ let z=Math.min(1,2400/Math.max(im.width,im.height)),paper=surface(Math.round(im.width*z),Math.round(im.height*z)),ctx=paper.getContext('2d');
+ ctx.fillStyle='white';ctx.fillRect(0,0,paper.width,paper.height);ctx.drawImage(im,0,0,paper.width,paper.height);photos[unit()]=paper;closeExport();showPhoto();persist()
+ }catch(ex){msg('照片读取失败。请换用 JPG 或 PNG，或直接把照片发进对话。',true)}
+ finally{URL.revokeObjectURL(url);$('file').value=''}
+};
+$('rotate').onclick=()=>{const im=photos[unit()];if(!im)return;let x=surface(im.height,im.width),u=x.getContext('2d');u.translate(x.width,0);u.rotate(Math.PI/2);u.drawImage(im,0,0);photos[unit()]=x;showPhoto();closeExport()};
+function lines(ctx,s,width){
+ let a=[],line='';
+ for(let k of s){if(k==='\n'){a.push(line);line=''}else if(ctx.measureText(line+k).width>width){a.push(line);line=k}else line+=k}
+ return [...a,line]
+}
+function renderPaper(){
+ let pages=d.pages.filter(x=>x.length),img=photos[unit()],txt=d.typed.trim(),type=d.mode;
+ if(type==='draw'&&!pages.length||type==='photo'&&!img||type==='text'&&!txt){msg('先在当前作答方式下留下一点思路，写到卡住的那一行就可以。',true);return}
+ stop();
+ let answer=[],height=0,width=1536,imWidth;
+ if(type==='draw')height=pages.length*1036;
+ if(type==='photo'){imWidth=Math.min(1450,Math.round(2800*img.width/img.height));height=Math.round(imWidth*img.height/img.width)+18}
+ if(type==='text'){let ctx=surface(50,50).getContext('2d');ctx.font='36px sans-serif';answer=lines(ctx,txt,1430);height=answer.length*57+30}
+ if(height>6500){msg('文字太长了，请拆成两份或把文字直接发到对话。',true);return}
+ const out=surface(width,height+275),ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);
+ ctx.fillStyle='#086655';ctx.font='bold 33px sans-serif';ctx.fillText(unit()+'    /    '+Q[week].en,49,63);
+ ctx.fillStyle='#173449';ctx.font='bold 48px sans-serif';ctx.fillText($('title').textContent,48,137,1435);
+ ctx.font='32px sans-serif';ctx.fillText([new Date().toLocaleDateString('zh-CN',{timeZone:'America/New_York'}),type==='text'?'文字草稿':type==='draw'?'手写':'照片',d.aid?'有辅助':'自报未参考',d.started?'计时 '+timestr(d.spent):'未计时'].join('     /     '),49,200,1430);
+ ctx.fillStyle='#b8cec8';ctx.fillRect(48,235,1440,2);ctx.fillStyle='#153951';
+ if(type==='draw'){
+ let saved=d.i;pages.forEach((p,i)=>{g.clearRect(0,0,c.width,c.height);for(let s of p)line(s);ctx.drawImage(c,43,256+i*1036);if(i){ctx.fillStyle='#e1eae8';ctx.fillRect(50,238+i*1036,1436,3)}});
+ d.i=saved;paint()
+ }else if(type==='photo')ctx.drawImage(img,(width-imWidth)/2,255,imWidth,height-18);
+ else{ctx.font='36px sans-serif';answer.forEach((a,i)=>ctx.fillText(a,49,299+57*i))}
+ let src=out.toDataURL('image/png');if(src.length<100)throw Error();
+ $('receipt').src=src;$('saveAs').href=src;$('saveAs').download=unit()+'-'+Date.now()+'.png';
+ $('exportArea').hidden=false;$('share').hidden=true;
+ $('challenge').textContent=tests[week][0];$('miniQuiz').hidden=false;
+ out.toBlob(b=>{if(!b||$('receipt').src!==src||!navigator.share||!navigator.canShare)return;
+ lastBlob=new File([b],unit()+'.png',{type:'image/png'});$('share').hidden=!navigator.canShare({files:[lastBlob]})});
+ msg('保存答卷后，请手动发回原对话。');$('exportArea').scrollIntoView({block:'nearest'})
+}
+$('finish').onclick=()=>{try{renderPaper()}catch(e){msg('当前浏览器无法导出，请截图发回对话。',true)}};
+$('share').onclick=async()=>{try{if(lastBlob)await navigator.share({files:[lastBlob]})}catch(e){if(e.name!=='AbortError')msg('请改用保存 PNG。',true)}};
+$('verify').onclick=()=>{
+ const z=$('result').value.trim().replaceAll('−','-').split('/').map(s=>s.trim()),x=Number(z[0])/(z.length===2?Number(z[1]):1);
+ if(z.some(s=>!s||!Number.isFinite(Number(s)))||z.length>2||!Number.isFinite(x)){$('checkReply').textContent='请输入一个数或分数，分母不能为零。';return}
+ $('checkReply').textContent=Math.abs(x-tests[week][1])<1e-5?'数值正确。独立推导与复测由教练另行核对。':'再试一次。'+tests[week][2]
+};
+function begin(){
+ $('trIntro').hidden=true;$('testPage').hidden=false;
+ if(task==='D0')select(0,'a');
+ else select(Number(task[1]),task.slice(-1).toLowerCase());
+}
+if(task.endsWith('-B')){
+ $('trIntro').innerHTML='<h2>'+task+' · 变式复测</h2><p>先确认 A 已独立通过且相隔至少 48 小时。若提前看题，这次只作练习，正式复测请向教练要一道新题。</p><br><button id="begin" class="primary">开始本题</button>';
+ $('begin').onclick=begin;
+}else begin();
+}
+</script></body></html>
