@@ -83,14 +83,12 @@ main {min-width:0}
 .tr-week summary {list-style:none;cursor:pointer;padding:16px 22px}
 .tr-week summary::-webkit-details-marker {display:none}
 .tr-week summary b {font-family:Georgia,serif;font-size:18px;line-height:1.25}
-.tr-week summary small,.tr-topic small {color:var(--faded);font-size:13px;display:block;margin-top:2px}
+.tr-topic small {color:var(--faded);font-size:13px;display:block;margin-top:2px}
 .tr-num {font:500 14px/1 var(--font-mono);display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:#edf4fe;color:#205893}
 .tr-total {margin-left:auto;color:var(--faded);font-size:13px;white-space:nowrap}
 .tr-chevron {font:19px/1 Arial;color:var(--faded)}
 .tr-week[open] .tr-chevron {transform:rotate(180deg)}
-.tr-row {display:grid;grid-template-columns:82px minmax(0,1fr) 120px 110px;gap:18px;align-items:center;border-top:1px solid #e7ecf3;margin:0 22px;padding:15px 0}
-.tr-date {white-space:nowrap;font-size:13px;color:var(--faded);font-variant-numeric:tabular-nums}
-.tr-date b {font-size:15px;color:#263f61}
+.tr-row {display:grid;grid-template-columns:minmax(0,1fr) 120px 110px;gap:18px;align-items:center;border-top:1px solid #e7ecf3;margin:0 22px;padding:15px 0}
 .tr-topic strong {font-size:16px;font-weight:500}
 #sectionTraining .tr-action {background:white;border:1px solid #bfd1ea;font-size:14px;font-weight:500;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;color:var(--blue);padding:8px 14px;text-decoration:none;white-space:nowrap}
 #sectionTraining .tr-action:hover {background:#eef5ff}
@@ -123,7 +121,6 @@ main {min-width:0}
   .tr-wrap {padding:16px 12px 30px}
   .tr-week summary>div,.tr-hero>div {min-width:0;overflow-wrap:anywhere}
   .tr-week .tr-total {text-align:right;flex:none}
-  .tr-date {white-space:normal}
   #trDialog .tr-action {margin-top:6px;max-width:100%;white-space:normal}
   #sectionTraining .tr-badge {padding-inline:9px}
   .tr-tools {width:100%}
@@ -136,9 +133,13 @@ main {min-width:0}
   .tr-week summary {padding:14px 12px;gap:9px}
   .tr-week summary b {font-size:16px}
   .tr-row {grid-template-columns:minmax(0,1fr) auto auto;gap:9px;margin:0 12px;padding:12px 0}
-  .tr-topic {grid-row:1;grid-column:1/-1}
   .tr-num {width:35px;height:38px}
   #sectionTraining .tr-action {padding:8px 10px;min-width:84px}
+}
+@media(max-width:540px){
+  .tr-row {grid-template-columns:minmax(0,1fr) auto}
+  .tr-topic {grid-column:1/-1}
+  #sectionTraining .tr-badge {justify-self:start}
 }
 @media(max-width:410px){
   .tr-week .tr-total {white-space:normal;max-width:66px}

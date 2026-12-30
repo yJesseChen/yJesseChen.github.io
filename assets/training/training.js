@@ -16,14 +16,12 @@ window.RecordsTraining = (() => {
   const el = id => document.getElementById(id);
   const zone = 'America/New_York', day = 86400000;
   const dateFmt = new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
-  const clock = new Intl.DateTimeFormat('en-US',{timeZone:zone,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   function today() {
     const parts = Object.fromEntries(dateFmt.formatToParts(new Date()).map(p=>[p.type,p.value]));
     return Date.UTC(+parts.year,+parts.month-1,+parts.day);
   }
   const jan4 = Date.UTC(2027,0,4);
   const weekNow = () => Math.min(8, Math.max(0, 1 + Math.floor((today()-jan4)/(7*day))));
-  const stamp = t => { const d = new Date(t); return (d.getUTCMonth()+1)+'/'+d.getUTCDate(); };
   const base = w => w ? jan4+(w-1)*7*day : Date.UTC(2026,11,30);
   const names = ['Reading','Closed-book derivation','Retest','Oral exam'];
   const tasks = [{id:'D0', w:0, type:'D', label:'Warm-up', title:units[0][1], time:10, date:base(0)}];
@@ -157,20 +155,18 @@ window.RecordsTraining = (() => {
       (data[t.id]?.s==='draft'?'Resume':'Open')+' <span aria-hidden="true">↗</span></a>';
   }
   function row(t) {
-    const entry=data[t.id], waiting=t.type==='B'&&due(t.w)&&!done(t);
-    const detail=waiting?'Eligible from '+clock.format(due(t.w))+' ET':entry?.time?'Submitted '+clock.format(entry.time)+' ET':'';
-    return '<div class="tr-row" id="row-'+t.id+'"><div class="tr-date"><b>'+stamp(t.date)+'</b> '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(t.date).getUTCDay()]+'</div>'+
-      '<div class="tr-topic"><small>'+t.id+' · '+t.label+' · '+t.time+' min</small><strong>'+t.title+'</strong>'+
-      (detail?'<small>'+detail+'</small>':'')+'</div>'+
+    const entry=data[t.id];
+    return '<div class="tr-row" id="row-'+t.id+'">'+
+      '<div class="tr-topic"><small>'+t.id+' · '+t.label+' · '+t.time+' min</small><strong>'+t.title+'</strong></div>'+
       '<button class="tr-badge tr-'+(entry?.s||'new')+'" data-state="'+t.id+'" aria-label="'+t.id+' '+badge(t)+', view details">'+badge(t)+'</button>'+action(t)+'</div>';
   }
 
   function weekBlock(w,expand) {
     const group=tasks.filter(t=>t.w===w);
-    const n=group.filter(done).length, now=weekNow()===w && today()<=base(8)+6*day;
+    const n=group.filter(done).length;
     const description=!w?'Ungraded':mastered(w)?'Mastered':passed('W'+w+'-A')?'Retest pending':n+' / 4 done';
     return '<details class="tr-week" data-week="'+w+'" '+(expand?'open':'')+'>'+
-      '<summary><span class="tr-num">'+label(w)+'</span><div><b>'+units[w][0]+'</b><small>'+stamp(base(w))+' – '+stamp(w?base(w)+6*day:jan4-day)+(now?' · This week':'')+'</small></div>'+
+      '<summary><span class="tr-num">'+label(w)+'</span><div><b>'+units[w][0]+'</b></div>'+
       '<span class="tr-total">'+description+'</span><span class="tr-chevron">⌄</span></summary>'+
       group.map(row).join('')+'</details>';
   }
@@ -180,7 +176,7 @@ window.RecordsTraining = (() => {
   function buildOutline(nav) {
     nav.innerHTML='<div class="sidebar-label">Training</div>'+
       '<button class="cat-item" data-jump="all"><span class="cat-dot"></span>All training<span class="cat-count">'+tasks.length+'</span></button>'+
-      '<div class="sidebar-divider"></div><div class="sidebar-label">Spring 2027</div>'+
+      '<div class="sidebar-divider"></div>'+
       '<h2>Probability &amp; Dynamics</h2>'+
       units.map(([name],w)=>{
         const id=label(w), group=tasks.filter(t=>t.w===w);
@@ -256,16 +252,16 @@ window.RecordsTraining = (() => {
     const oldScroll=root.scrollTop;
     if(!list) root.innerHTML='<div class="tr-wrap" id="trWrap"></div><dialog id="trDialog" aria-labelledby="trTitle"></dialog>';
     el('trWrap').innerHTML=
-      '<div class="tr-head"><div><span class="tr-kicker">TRAINING / SPRING 2027</span><h2>Probability &amp; Dynamics</h2></div>'+
+      '<div class="tr-head"><div><span class="tr-kicker">TRAINING</span><h2>Probability &amp; Dynamics</h2></div>'+
       '<div class="tr-tools"><button id="trSync" data-sync>'+syncLabel+'</button><button data-import>Import results</button></div></div>'+
-      '<div class="tr-hero"><div><div class="tr-kicker">'+(task?'UP NEXT / '+task.id+' · '+stamp(task.date)+' · '+task.time+' MIN':'NO NEW TASKS THIS WEEK')+'</div>'+
+      '<div class="tr-hero"><div><div class="tr-kicker">'+(task?'UP NEXT / '+task.id+' · '+task.time+' MIN':'NO NEW TASKS')+'</div>'+
       '<h3>'+(task?task.title:'Waiting for feedback or a retest')+'</h3><span>'+(task?task.label+' · ':'')+units[focus][0]+'</span></div>'+
       (task?action(task,true):'')+'<div class="tr-meter"><div><b>'+count+' / 8</b> weeks mastered</div><div class="tr-steps">'+
       units.slice(1).map((q,i)=>'<i class="'+(mastered(i+1)?'full':passed('W'+(i+1)+'-A')?'half':'')+'"></i>').join('')+
       '</div><small>Pass A, then pass B at least 48 hours later.</small></div></div>'+
       '<div class="tr-line"><h3>Course schedule</h3><button data-expand>'+(expanded.size===9?'Collapse all':'Expand all')+'</button></div>'+
       '<div id="trWeeks">'+units.map((_,w)=>weekBlock(w,expanded.has(w))).join('')+'</div>'+
-      '<p class="tr-foot">3 hours per week · Eastern time. Tap a status for details. Send your work in the training chat and follow the link in your feedback to import the result. Numerical self-checks are ungraded.</p>';
+      '<p class="tr-foot">3 hours per week. Tap a status for details. Send your work in the training chat and follow the link in your feedback to import the result. Numerical self-checks are ungraded.</p>';
     updateOutline();
     root.scrollTop=oldScroll;
   }
@@ -284,13 +280,12 @@ window.RecordsTraining = (() => {
     if(window.renderMathInElement) renderMathInElement(dialog,{throwOnError:false});
   }
   function detail(id) {
-    const t=item(id), v=data[id], when=due(t.w);
+    const t=item(id), v=data[id];
     const undo=v?.s==='sent', graded=grades.has(v?.s);
-    let info=t.type==='L'?'When you finish the reading, select “Mark as read”.':t.type==='D'?'The diagnostic is ungraded and does not count toward mastery.':
+    const info=t.type==='L'?'When you finish the reading, select “Mark as read”.':t.type==='D'?'The diagnostic is ungraded and does not count toward mastery.':
       t.type==='O'?'Explain your reasoning and key assumptions in English. The oral exam is graded separately. You still need both handwritten tests for mastery.':
       t.type==='A'?'To pass, write a correct derivation without help and explain the key assumptions. If you used a hint, ask for a fresh problem.':
-      (when?'Your earliest retest is '+clock.format(when)+' ET.':'Pass A independently, then wait at least 48 hours before attempting a new variant.')+' Ask for a fresh problem if you saw this one early.';
-    if(v?.time) info+=' This result is for the submission on '+clock.format(v.time)+' ET.';
+      'Pass A independently, then wait at least 48 hours before attempting a new variant. Ask for a fresh problem if you saw this one early.';
     modal(id+' · '+badge(t),'<p>'+info+'</p>'+(t.type==='L'?'':(graded&&v.s!=='retry'?'':'<p>Send your work in the training chat first. The button below only updates your status.</p><button class="tr-action" data-send="'+id+'">'+(undo?'Undo submission status':'I sent my work in chat')+'</button>')+' <button class="tr-action" data-import>Import results</button>'));
   }
   // Receipt example format Wn-A.P.YYYYMMDDhhmm (UTC). This is a coach handoff,
@@ -326,7 +321,7 @@ window.RecordsTraining = (() => {
       apply.disabled=true;
       try {
         const rows=receipt(input.value.trim().toUpperCase());
-        result.textContent=rows.length?rows.map(v=>v.id+' · '+({pass:'Passed',retry:'Try again',reviewed:'Reviewed'})[v.s]+' · '+clock.format(v.time)+' ET').join(' / '):'These results are already on file.';
+        result.textContent=rows.length?rows.map(v=>v.id+' · '+({pass:'Passed',retry:'Try again',reviewed:'Reviewed'})[v.s]).join(' / '):'These results are already on file.';
         apply.disabled=!rows.length;
         return rows;
       } catch(e){result.textContent=input.value?e.message:'';return []}
@@ -382,7 +377,7 @@ window.RecordsTraining = (() => {
     frame.dataset.task=id;
     frame.dataset.scope=owner;
     frame.dataset.sent=data[id]?.s==='sent'?'yes':'no';
-    frame.src='/assets/training/workbook.html?v=en1';
+    frame.src='/assets/training/workbook.html?v=en3';
     frame.onload=()=>status(syncLabel);
     document.body.append(frame);
     sync();

@@ -175,7 +175,7 @@ function renderPaper(){
  const out=surface(width,height+275),ctx=out.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,out.width,out.height);
  ctx.fillStyle='#086655';ctx.font='bold 33px sans-serif';ctx.fillText(unit()+'    /    '+Q[week].en,49,63);
  ctx.fillStyle='#173449';ctx.font='bold 48px sans-serif';ctx.fillText($('title').textContent,48,137,1435);
- ctx.font='29px sans-serif';ctx.fillText([new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'}),type==='text'?'Text draft':type==='draw'?'Handwriting':'Photo',d.aid?'With help':'No help reported',d.started?'Time '+timestr(d.spent):'Untimed'].join('     /     '),49,200,1430);
+ ctx.font='29px sans-serif';ctx.fillText([type==='text'?'Text draft':type==='draw'?'Handwriting':'Photo',d.aid?'With help':'No help reported',d.started?'Time '+timestr(d.spent):'Untimed'].join('     /     '),49,200,1430);
  ctx.fillStyle='#b8cec8';ctx.fillRect(48,235,1440,2);ctx.fillStyle='#153951';
  if(type==='draw'){
  let saved=d.i;pages.forEach((p,i)=>{g.clearRect(0,0,c.width,c.height);for(let s of p)line(s);ctx.drawImage(c,43,256+i*1036);if(i){ctx.fillStyle='#e1eae8';ctx.fillRect(50,238+i*1036,1436,3)}});
